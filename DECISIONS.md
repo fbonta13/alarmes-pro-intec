@@ -29,3 +29,5 @@ Decisions made without asking, per the brief ("everything else, decide and note"
 | 23 | 2026-12-05 | Device illustrations on service pages are simple generic line drawings until Phase 2 renders. | No 3D yet in Phase 1; no trade dress. |
 | 24 | 2026-12-05 | OG images (one per page and language) generated at build from each H1 and the plex drawing. | Phase 2 swaps the drawing for a render of the 3D scene. |
 | 25 | 2026-12-05 | Added a privacy policy section listing providers (Supabase, Vercel, Cloudflare) and noting that data may be processed outside Quebec. | Law 25 transparency. A privacy impact assessment is still needed before launch; recommend Supabase region ca-central-1. |
+| 26 | 2026-12-05 | Vercel project `alarmes-pro-intec` linked to `fbonta13/alarmes-pro-intec`. `main` = production (blocked by the facts gate until every fact is confirmed); previews deploy from any other branch, starting with `preview`. | Production on the real domain needs your go-ahead anyway (brief). |
+| 27 | 2026-12-05 | Serverless function region `yul1` (Montreal). | Form submissions are processed in Canada (Law 25). |
