@@ -9,6 +9,14 @@ export function detectTier(): { tier: Tier; reason: string } {
     const c = document.createElement('canvas');
     const gl = c.getContext('webgl2');
     if (!gl) return { tier: 'low', reason: 'WebGL2 unavailable' };
+    // Software rasterizers (no GPU: SwiftShader, llvmpipe, Microsoft Basic Render) draw on the CPU,
+    // block the main thread for every frame and can't reach the frame-rate targets.
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return { tier: 'low', reason: `software WebGL renderer (${renderer.slice(0, 60)})` };
+    }
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   } catch {
     return { tier: 'low', reason: 'WebGL2 error' };

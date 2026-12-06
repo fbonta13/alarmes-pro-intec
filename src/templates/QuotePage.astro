@@ -25,7 +25,7 @@ const jsonLd = [organization(locale), webPage('quote', locale, p.meta.title, p.m
     <div class="wrap split">
       <div class="main"><FormBlock locale={locale} variant="full" sourcePage={href('quote', locale)} /></div>
       <aside class="aside">
-        <dl class="facts" style="grid-template-columns: 1fr">
+        <dl class="facts stacked">
           {all.contact.sections[0]!.dl!.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}
         </dl>
       </aside>

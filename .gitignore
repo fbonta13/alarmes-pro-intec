@@ -3,7 +3,10 @@ dist/
 .vercel/
 .astro/
 qa/*.png
+!qa/report/*.png
 .env
 .env.*
 !.env.example
 .DS_Store
+qa/lighthouse/*.json
+qa/full/

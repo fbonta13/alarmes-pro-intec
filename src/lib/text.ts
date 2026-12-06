@@ -69,7 +69,6 @@ const TOKEN_TO_FACT: Record<string, string> = {
   hours: 'hours',
   area: 'serviceArea',
   iq4: 'iq4Model',
-  partner: 'monitoringPartner',
   officer: 'privacyOfficer',
   retention: 'retention',
   legal: 'legalName',
@@ -84,12 +83,11 @@ export function todoMarker(text: string, locale: Locale): string {
   return `<span class="todo" data-todo>${esc(typo(`${label} : ${text}`, locale))}</span>`;
 }
 
+/** Public address: city only. The street address is private (service-area business, residence). */
 export function addressLine(locale: Locale): string {
-  const s = factText('street', locale).text;
   const c = factText('city', locale).text;
   const r = factText('region', locale).text;
-  const p = factText('postalCode', locale).text;
-  return locale === 'fr' ? `${s}, ${c} (${r}) ${p}` : `${s}, ${c}, ${r} ${p}`;
+  return locale === 'fr' ? `${c} (${r})` : `${c}, ${r}`;
 }
 
 /** Renders a content string to safe HTML: facts, internal links, typography. */

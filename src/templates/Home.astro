@@ -5,7 +5,7 @@ import PlexDrawing from '../components/PlexDrawing.astro';
 import FormBlock from '../components/FormBlock.astro';
 import { content } from '../lib/content.ts';
 import { href } from '../lib/routes.ts';
-import { facts, rich, todoMarker } from '../lib/text.ts';
+import { facts, rich } from '../lib/text.ts';
 import { organization, website, webPage } from '../lib/schema.ts';
 import { typo } from '../lib/text.ts';
 
@@ -16,6 +16,11 @@ const h = all.home;
 const r = (s: string) => rich(s, locale);
 const phone = facts.phone!.value as Record<string, string>;
 const reviews = facts.reviews!;
+type Review = { author: string; lang: 'fr' | 'en'; ago: { n: number; unit: 'month' | 'year' }; text: string };
+// Age as Google showed it on the capture date, in the page's language (review text itself is never translated).
+const ago = (a: Review['ago']) => locale === 'fr'
+  ? `il y a ${a.n}\u00A0${a.unit === 'month' ? 'mois' : a.n > 1 ? 'ans' : 'an'} sur Google`
+  : `${a.n} ${a.unit}${a.n > 1 ? 's' : ''} ago on Google`;
 const gbp = facts.googleBusinessProfile!;
 const jsonLd = [organization(locale), website(locale), webPage('home', locale, h.meta.title, h.meta.description)];
 const t = (x: string) => typo(x, locale);
@@ -32,8 +37,8 @@ const stageData = JSON.stringify({
   app: { title: t(h.stage.appTitle), armed: t(h.stage.armed), disarmed: t(h.stage.disarmed) },
 }).replace(/</g, '\\u003c');
 ---
-<Base locale={locale} id="home" title={h.meta.title} description={h.meta.description} night jsonLd={jsonLd}>
-  <div class="nuit">
+<Base locale={locale} id="home" title={h.meta.title} description={h.meta.description} jsonLd={jsonLd}>
+  <div class="home-stage">
     <div class="wrap night-wrap">
       <div class="stage" data-stage aria-hidden="true">
         <div class="drawing"><PlexDrawing /></div>
@@ -154,7 +159,7 @@ const stageData = JSON.stringify({
     </div>
   </div>
 
-  <div class="morning">
+  <div class="home-after">
     <!-- 8 Comment ça se passe -->
     <section class="section" id="processus" aria-labelledby="h-process" style="border-top: 0">
       <div class="wrap">
@@ -181,26 +186,18 @@ const stageData = JSON.stringify({
           </dl>
           <div class="stack">
             <h3 class="t-h3" set:html={r(h.proof.reviewsTitle)} />
-            {reviews.confirmed && Array.isArray(reviews.value) && reviews.value.length > 0 ? (
-              <ul class="stack" style="list-style: none; padding: 0">
-                {(reviews.value as { author: string; date: string; text: string }[]).map((rv) => (
-                  <li>
-                    <blockquote><p>{rv.text}</p></blockquote>
-                    <p class="t-small soft">{rv.author}, <time datetime={rv.date}>{new Date(rv.date).toLocaleDateString(locale === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}</time></p>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div class="todo-block stack">
-                <p set:html={todoMarker(reviews.todo?.[locale] ?? '', locale)} />
-                <p class="soft" set:html={r(h.proof.reviewsText)} />
-              </div>
-            )}
-            {gbp.confirmed && gbp.value ? (
-              <p><a href={gbp.value as string} rel="noopener">{locale === 'fr' ? 'Voir tous les avis sur Google' : 'See all reviews on Google'}</a></p>
-            ) : (
-              <p set:html={todoMarker(gbp.todo?.[locale] ?? '', locale)} />
-            )}
+            <ul class="reviews">
+              {(reviews.value as Review[]).map((rv) => (
+                <li>
+                  <figure>
+                    <blockquote lang={rv.lang === 'fr' ? 'fr-CA' : 'en-CA'}>{rv.text.split('\n').map((line) => <p>{line}</p>)}</blockquote>
+                    <figcaption class="t-small soft">{rv.author}, {ago(rv.ago)}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+            <p class="t-small soft" set:html={r(h.proof.reviewsText)} />
+            <p><a href={gbp.value as string} rel="noopener">{h.proof.reviewsLink}</a></p>
           </div>
         </div>
       </div>
@@ -215,7 +212,7 @@ const stageData = JSON.stringify({
           <div style="margin-top: 32px"><FormBlock locale={locale} variant="short" sourcePage={href('home', locale)} /></div>
         </div>
         <aside class="aside" aria-label={all.contact.h1}>
-          <dl class="facts" style="grid-template-columns: 1fr">
+          <dl class="facts stacked">
             {all.contact.sections[0]!.dl!.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}
           </dl>
         </aside>

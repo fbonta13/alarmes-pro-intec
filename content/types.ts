@@ -1,7 +1,7 @@
 // Shared types for the bilingual content files.
 // Text strings support a small markup:
 //   {phone} {email} {rbq} {founded} {resClients} {comClients} {experience}
-//   {warranty} {hours} {area} {address} {iq4} {partner} {officer} {retention}
+//   {warranty} {hours} {area} {address} {iq4} {officer} {retention}
 //     -> replaced by the value in content/facts.json (TODO marker if unconfirmed)
 //   [link text](@routeId) or [link text](@routeId#anchor) -> internal link
 // French micro-typography (narrow no-break spaces before : ; ! ? and inside
@@ -189,7 +189,7 @@ export interface Home {
   smart: { h2: string; lead: string; items: { name: string; text: string }[]; more: string };
   business: { h2: string; lead: string; items: { name: string; text: string }[]; more: string };
   process: { h2: string; lead: string };
-  proof: { h2: string; lead: string; dl: [string, string][]; reviewsTitle: string; reviewsText: string };
+  proof: { h2: string; lead: string; dl: [string, string][]; reviewsTitle: string; reviewsText: string; reviewsLink: string };
   quote: { h2: string; lead: string };
   stageAlt: string;
   /** Short labels shown next to devices in the 3D stage (also present as page text). */

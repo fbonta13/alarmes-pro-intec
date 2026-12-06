@@ -15,7 +15,6 @@ function confirmedUrl(key: string): string | undefined {
 export function organization(locale: Locale) {
   const c = content(locale);
   const phone = (facts.phone!.value as { e164: string }).e164;
-  const geo = facts.geo!;
   const sameAs = ['facebook', 'instagram', 'googleBusinessProfile'].map(confirmedUrl).filter(Boolean);
   return {
     '@type': ['LocalBusiness', 'Organization'],
@@ -31,15 +30,10 @@ export function organization(locale: Locale) {
     foundingDate: String(facts.founded!.value),
     address: {
       '@type': 'PostalAddress',
-      streetAddress: factText('street', locale).text,
       addressLocality: factText('city', locale).text,
       addressRegion: 'QC',
-      postalCode: factText('postalCode', locale).text,
       addressCountry: 'CA',
     },
-    ...(geo.confirmed
-      ? { geo: { '@type': 'GeoCoordinates', latitude: (geo.value as { lat: number }).lat, longitude: (geo.value as { lng: number }).lng } }
-      : {}),
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],

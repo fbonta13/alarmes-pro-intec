@@ -14,6 +14,7 @@ const BANNED = [
   [/\$\s?\d|\d\s?\$/, 'price pattern'],
   [/à la fine pointe|solutions? innovantes?|tranquillit[ée] d.esprit|seamless|\belevate|\bunlock|cutting-edge/i, 'banned marketing phrase'],
   [/→/, 'arrow appended to a link'],
+  [/\S \u00B7 \S/, 'middle-dot meta string (A · B · C)'],
   [/notre centre/i, '"notre centre" (must be « centrale de surveillance partenaire »)'],
 ];
 const EN_WORDS = /\b(the|and|your|with|you|our|this|that|are|from|will|have)\b/gi;

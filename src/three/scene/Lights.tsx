@@ -6,11 +6,11 @@ import { COLORS } from './materials.ts';
 export default function Lights({ shadows, spill }: { shadows: boolean; spill?: React.Ref<THREE.PointLight> }) {
   return (
     <>
-      <hemisphereLight args={['#A9BCE6', '#2A4F9A', 0.9]} />
+      <hemisphereLight args={['#FFFFFF', '#C6D1E0', 1.25]} />
       <directionalLight
         position={[-14, 22, 16]}
-        intensity={2.6}
-        color="#DDE6FF"
+        intensity={2.5}
+        color="#E4ECFF"
         castShadow={shadows}
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-16}

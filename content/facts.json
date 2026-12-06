@@ -1,34 +1,205 @@
 {
   "_readme": "Single source of truth for company facts. Any entry with \"confirmed\": false renders a visible TODO marker in preview builds and makes the production build fail (scripts/check-facts.mjs).",
-  "name": { "value": "Alarmes Pro Intec", "confirmed": true },
-  "legalName": { "value": "Alarmes Pro-Intec Inc", "confirmed": true },
-  "founded": { "value": 2009, "confirmed": true },
-  "experienceYears": { "value": 30, "confirmed": true, "note": "Team's experience in the trade, not the company's age." },
-  "residentialClients": { "value": 2500, "confirmed": true },
-  "commercialClients": { "value": 500, "confirmed": true },
-  "street": { "value": { "fr": "8102, chemin McCubbin", "en": "8102 McCubbin Road" }, "confirmed": true },
-  "city": { "value": "Côte-Saint-Luc", "confirmed": true },
-  "region": { "value": { "fr": "Québec", "en": "Quebec" }, "confirmed": true },
-  "regionCode": { "value": "QC", "confirmed": true },
-  "postalCode": { "value": "H4X 1A5", "confirmed": true },
-  "geo": { "value": { "lat": 45.4744, "lng": -73.6588 }, "confirmed": false, "todo": { "fr": "coordonnées GPS exactes de l'adresse", "en": "exact GPS coordinates of the address" }, "note": "Approximate. Confirm from the Google Business Profile pin." },
-  "rbq": { "value": "5700-1703-01", "confirmed": true },
-  "phone": { "value": { "e164": "+15145190826", "fr": "514 519-0826", "en": "(514) 519-0826" }, "confirmed": true },
-  "email": { "value": "tech@alarmesprointec.ca", "confirmed": true },
-  "hours": { "value": { "fr": "7 j/7, 24 h/24", "en": "24/7" }, "confirmed": true },
-  "serviceArea": { "value": { "fr": "Grand Montréal et régions avoisinantes", "en": "Greater Montreal and surrounding regions" }, "confirmed": true },
-  "warrantyYears": { "value": 2, "confirmed": true },
-  "warrantyUnique": { "value": true, "confirmed": true, "note": "Client confirms the 2-year parts and labour warranty is unique on the market." },
-  "iq4Model": { "value": "Qolsys IQ Panel 4", "confirmed": false, "todo": { "fr": "nom exact du modèle IQ4", "en": "exact IQ4 model name" } },
-  "monitoringPartner": { "value": null, "confirmed": false, "todo": { "fr": "nom de la centrale de surveillance partenaire", "en": "name of the partner monitoring station" } },
-  "monitoringUlc": { "value": null, "confirmed": false, "todo": { "fr": "homologation ULC de la centrale partenaire", "en": "partner station's ULC listing" } },
-  "googleBusinessProfile": { "value": null, "confirmed": false, "todo": { "fr": "lien vers la fiche Google Business Profile", "en": "Google Business Profile link" } },
-  "reviews": { "value": [], "confirmed": false, "todo": { "fr": "avis Google réels, copiés mot pour mot", "en": "real Google reviews, copied verbatim" }, "note": "Each review: { author, date (ISO), text, rating } copied exactly as Google shows it." },
-  "logoApproved": { "value": false, "confirmed": false, "todo": { "fr": "approbation du logo vectoriel", "en": "vector logo approval" } },
-  "privacyOfficer": { "value": "Filip Bonta", "confirmed": true },
-  "retention": { "value": { "fr": "24 mois", "en": "24 months" }, "confirmed": false, "todo": { "fr": "durée de conservation des demandes", "en": "retention period for requests" } },
-  "canonicalHost": { "value": "https://alarmesprointec.ca", "confirmed": false, "todo": { "fr": "domaine principal, avec ou sans www", "en": "main domain, with or without www" } },
-  "installationPhotos": { "value": [], "confirmed": false, "todo": { "fr": "photos d'installations réelles", "en": "photos of real installations" } },
-  "facebook": { "value": "https://www.facebook.com/profile.php?id=61565672318461", "confirmed": true, "note": "Linked from the current site." },
-  "instagram": { "value": "https://www.instagram.com/alarmesprointec/", "confirmed": true, "note": "Linked from the current site." }
+  "name": {
+    "value": "Alarmes Pro Intec",
+    "confirmed": true
+  },
+  "legalName": {
+    "value": "Alarmes Pro-Intec Inc",
+    "confirmed": true
+  },
+  "founded": {
+    "value": 2009,
+    "confirmed": true
+  },
+  "experienceYears": {
+    "value": 30,
+    "confirmed": true,
+    "note": "Team's experience in the trade, not the company's age."
+  },
+  "residentialClients": {
+    "value": 2500,
+    "confirmed": true
+  },
+  "commercialClients": {
+    "value": 500,
+    "confirmed": true
+  },
+  "street": {
+    "value": {
+      "fr": "8102, chemin McCubbin",
+      "en": "8102 McCubbin Road"
+    },
+    "confirmed": true,
+    "public": false,
+    "note": "Private: the Google Business Profile is a service-area business and this is a residence. Not shown on the site or in structured data (client decision, 2026-12-05)."
+  },
+  "city": {
+    "value": "Côte-Saint-Luc",
+    "confirmed": true
+  },
+  "region": {
+    "value": {
+      "fr": "Québec",
+      "en": "Quebec"
+    },
+    "confirmed": true
+  },
+  "regionCode": {
+    "value": "QC",
+    "confirmed": true
+  },
+  "postalCode": {
+    "value": "H4X 1A5",
+    "confirmed": true
+  },
+  "rbq": {
+    "value": "5700-1703-01",
+    "confirmed": true
+  },
+  "phone": {
+    "value": {
+      "e164": "+15145190826",
+      "fr": "514 519-0826",
+      "en": "(514) 519-0826"
+    },
+    "confirmed": true
+  },
+  "email": {
+    "value": "tech@alarmesprointec.ca",
+    "confirmed": true
+  },
+  "hours": {
+    "value": {
+      "fr": "7 j/7, 24 h/24",
+      "en": "24/7"
+    },
+    "confirmed": true
+  },
+  "serviceArea": {
+    "value": {
+      "fr": "Grand Montréal et régions avoisinantes",
+      "en": "Greater Montreal and surrounding regions"
+    },
+    "confirmed": true
+  },
+  "warrantyYears": {
+    "value": 2,
+    "confirmed": true
+  },
+  "warrantyUnique": {
+    "value": true,
+    "confirmed": true,
+    "note": "Client confirms the 2-year parts and labour warranty is unique on the market."
+  },
+  "iq4Model": {
+    "value": {
+      "fr": "IQ Panel 4 de Qolsys",
+      "en": "Qolsys IQ Panel 4"
+    },
+    "confirmed": true,
+    "note": "Qolsys IQ Panel 4 (Johnson Controls), runs on Alarm.com."
+  },
+  "googleBusinessProfile": {
+    "value": "https://www.google.com/maps?cid=18171357618457033196",
+    "confirmed": true,
+    "note": "Alarmes Pro-Intec Inc., Security system supplier, open 24 hours, service-area business."
+  },
+  "reviews": {
+    "value": [
+      {
+        "author": "Ciuca Mihaela",
+        "lang": "fr",
+        "ago": {
+          "n": 3,
+          "unit": "month"
+        },
+        "text": "Je suis très satisfaite des services d’Alarmes Pro-Intec Inc. Service professionnel, rapide et efficace. L’équipe est à l’écoute, disponible et prend le temps de bien expliquer le fonctionnement du système. Installation soignée et excellent service à la clientèle. Je recommande sans hésitation!"
+      },
+      {
+        "author": "Suzana Rodriguez",
+        "lang": "en",
+        "ago": {
+          "n": 2,
+          "unit": "year"
+        },
+        "text": "When I had a problem, I received very timely, professional service. Calín is like an old friend and very attentive. My problem was solved within minutes."
+      },
+      {
+        "author": "Carole",
+        "lang": "fr",
+        "ago": {
+          "n": 3,
+          "unit": "year"
+        },
+        "text": "Service professionnel et efficace.\nL’équipe a à coeur la clientèle et est à l’écoute des besoins.\nMerci et bonne continuité."
+      },
+      {
+        "author": "Simona Bircea",
+        "lang": "en",
+        "ago": {
+          "n": 2,
+          "unit": "year"
+        },
+        "text": "Best customer service I ever had! Hi tech equipment. My house and my business are set up for life with this alarm company, thank you!"
+      },
+      {
+        "author": "Daniel Feceoru",
+        "lang": "fr",
+        "ago": {
+          "n": 2,
+          "unit": "year"
+        },
+        "text": "Professionnalisme, flexibilité/adaptabilité, solutions scalables, know-how, maintenance, vision longue terme, ressources sympathiques et communicatives. 5/5"
+      },
+      {
+        "author": "Marin Tanase",
+        "lang": "en",
+        "ago": {
+          "n": 2,
+          "unit": "year"
+        },
+        "text": "High quality work, on time and efficient.  Thank you very much for protecting our home and work"
+      }
+    ],
+    "capturedOn": "2026-12-05",
+    "confirmed": true,
+    "note": "Copied verbatim from the Google Business Profile on 2026-12-05 (original language, not Google's translation). Ages are as Google displayed them that day. Do not edit; refresh by copying again."
+  },
+  "logoApproved": {
+    "value": true,
+    "confirmed": true,
+    "note": "Approved by client 2026-12-05."
+  },
+  "privacyOfficer": {
+    "value": "Filip Bonta",
+    "confirmed": true
+  },
+  "retention": {
+    "value": {
+      "fr": "24 mois",
+      "en": "24 months"
+    },
+    "confirmed": true
+  },
+  "canonicalHost": {
+    "value": "https://alarmesprointec.ca",
+    "confirmed": true,
+    "note": "Live site redirects www to the apex domain."
+  },
+  "installationPhotos": {
+    "value": [],
+    "confirmed": true,
+    "note": "Optional. The photo section on /entreprise/ stays hidden until photos are added here."
+  },
+  "facebook": {
+    "value": "https://www.facebook.com/profile.php?id=61565672318461",
+    "confirmed": true,
+    "note": "Linked from the current site."
+  },
+  "instagram": {
+    "value": "https://www.instagram.com/alarmesprointec/",
+    "confirmed": true,
+    "note": "Linked from the current site."
+  }
 }

@@ -282,7 +282,8 @@ export default function QuoteForm(p: QuoteFormProps) {
 
       <div className="field">
         <label htmlFor={f('postal')}>{t.postal}</label>
-        <input id={f('postal')} className="input" name="postal_code" autoComplete="postal-code" data-field="postal"
+        <input id={f('postal')} className="input" name="postal_code" autoComplete="postal-code" data-field="postal" autoCapitalize="characters" spellCheck={false}
+          onBlur={(e) => { const v = e.currentTarget.value.toUpperCase().replace(/\s+/g, ''); e.currentTarget.value = v.length === 6 ? `${v.slice(0, 3)} ${v.slice(3)}` : v; }}
           style={{ maxWidth: '12rem', textTransform: 'uppercase' }}
           aria-invalid={!!errors.postal} aria-describedby={described(f('postal-hint'), errors.postal && f('postal-err'))} />
         <p className="hint" id={f('postal-hint')}>{t.postalHint}</p>
@@ -309,7 +310,7 @@ export default function QuoteForm(p: QuoteFormProps) {
         {err('consent')}
       </div>
 
-      <div ref={tsRef} aria-label={t.captchaLabel} />
+      <div ref={tsRef} role="group" aria-label={t.captchaLabel} />
       {err('captcha')}
 
       <div>

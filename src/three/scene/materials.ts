@@ -66,7 +66,7 @@ function brickNormal(): THREE.DataTexture {
 }
 
 export const COLORS = {
-  sky: '#0D3B8C',
+  sky: '#EEF3F7', // same as --neige: the model sits on the page
   card: '#EEF1F4',
   snow: '#E6ECF2',
   brick: '#A4513A',
@@ -127,9 +127,9 @@ export function makeMaterials(clip: Clip) {
   const led = new THREE.MeshBasicMaterial({ color: new THREE.Color(COLORS.led).multiplyScalar(3), toneMapped: false });
   const amber = new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFB020').multiplyScalar(2), toneMapped: false });
   const lamp = new THREE.MeshBasicMaterial({ color: new THREE.Color(COLORS.warm).multiplyScalar(2.2), toneMapped: false });
-  const coverage = new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide });
-  const thread = new THREE.MeshStandardMaterial({ color: '#F4F6F8', roughness: 0.85 });
-  const bead = new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFFFFF').multiplyScalar(1.6), toneMapped: false });
+  const coverage = new THREE.MeshBasicMaterial({ color: '#055BB0', transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide });
+  const thread = new THREE.MeshStandardMaterial({ color: '#055BB0', roughness: 0.7 });
+  const bead = new THREE.MeshBasicMaterial({ color: '#055BB0', toneMapped: false });
   return {
     card, brick, brickHouseGround, brickShopGround, cardShop, metal, glassFloors, glassShop, glassBack,
     snow, plinth, plastic, device, deviceDark, led, amber, lamp, coverage, thread, bead,

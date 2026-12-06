@@ -14,6 +14,8 @@ The whole site is one evening in the life of one Montreal plex. The homepage ope
 
 ## 2. Colour
 
+> **Revision 2026-12-05 (client request):** the night background felt heavy. `--heure-bleue` is retired from the UI; the homepage uses `--neige` like every other page, and the 3D scene renders on `--neige` so the white study model sits directly on the page. Night is carried by the scene's cool light, the windows going dark and the blue LED. `--givre` is unused. Signal threads and camera coverage use `--bleu`.
+
 ### Tokens (from the brief, plus one derived tint)
 
 | Token | Hex | Role |

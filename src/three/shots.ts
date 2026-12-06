@@ -16,8 +16,8 @@ export const SHOTS: Shot[] = [
   { T: 2.2, pos: [7, 21, 41], target: [11, 2, -1] },
   { T: 2.85, pos: [9.5, 20, 40], target: [11, 2, -1] },
   // 4 Gardez votre panneau: close on the hallway panel through the section cut.
-  { T: 3.2, pos: [12.5, 5.2, 14.5], target: [-0.8, 1.4, 0.6], near: true },
-  { T: 3.85, pos: [11.5, 4.6, 15.5], target: [-0.7, 1.3, 0.8], near: true },
+  { T: 3.2, pos: [16, 6.5, 18], target: [-0.6, 1.6, 0.6], near: true },
+  { T: 3.85, pos: [15, 6, 19], target: [-0.5, 1.5, 0.8], near: true },
   // 5 Caméras: high three-quarter rear over the yard.
   { T: 4.2, pos: [-15, 14, -24], target: [-1, 0.8, -9] },
   { T: 4.85, pos: [-12.5, 13, -25], target: [-1, 0.8, -9] },

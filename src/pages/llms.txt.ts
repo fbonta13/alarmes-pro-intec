@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
     `> ${plain(en.home.hero.lead, 'en')}`,
     '',
     `- Legal name: Alarmes Pro-Intec Inc. Founded ${facts.founded!.value}. RBQ licence ${facts.rbq!.value}.`,
-    `- Address: ${plain('{address}', 'en')}`,
+    `- Based in ${plain('{address}', 'en')}; serves Greater Montreal and surrounding regions.`,
     `- Phone: ${(facts.phone!.value as Record<string, string>).en}. Email: ${facts.email!.value}. Available 24/7.`,
     `- Service area: Greater Montreal and surrounding regions (Quebec).`,
     `- Warranty: 2 years, parts and labour, on all installations and products.`,

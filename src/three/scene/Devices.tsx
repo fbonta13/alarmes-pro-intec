@@ -178,7 +178,7 @@ export default function Devices({ m, data, shadows }: { m: Materials; data: Stag
     if (frustum.current) {
       const g = covs[story.lens] ?? covs[105]!;
       if (frustum.current.geometry !== g) frustum.current.geometry = g;
-      (frustum.current.material as THREE.MeshBasicMaterial).opacity = 0.13 * s.frustum;
+      (frustum.current.material as THREE.MeshBasicMaterial).opacity = 0.16 * s.frustum;
       frustum.current.visible = s.frustum > 0.01;
     }
     // Threads draw on progressively.

@@ -170,7 +170,7 @@ export default function Stage({ data, tier: initialTier, labelRoot, onReady, onD
       <Lights shadows={high} spill={spill} />
       <Plex m={m} shadows={high} />
       <Devices m={m} data={data} shadows={high} />
-      <ContactShadows position={[0, 0.002, -0.5]} scale={[20, 26]} resolution={high ? 1024 : 512} blur={2.4} opacity={0.42} far={10} frames={1} color="#08245C" />
+      <ContactShadows position={[0, 0.002, -0.5]} scale={[20, 26]} resolution={high ? 1024 : 512} blur={2.4} opacity={0.38} far={10} frames={1} color="#3E4E66" />
       <Director clip={clip} m={m} onShot={onShot} spill={spill} />
       <Invalidator />
       <Labels root={labelRoot} data={data} />

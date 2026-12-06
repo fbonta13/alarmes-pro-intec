@@ -24,7 +24,7 @@ const fr: LocaleContent = {
     footer: {
       tagline: "Systèmes d’alarme, caméras, surveillance et contrôle d’accès pour les maisons et les commerces.",
       servicesTitle: "Services",
-      companyTitle: "Entreprise",
+      companyTitle: "À propos",
       contactTitle: "Nous joindre",
       links: ["company", "residential", "commercial", "design", "faq", "contact", "privacy", "terms"],
       licence: "Licence RBQ {rbq}",
@@ -216,7 +216,8 @@ const fr: LocaleContent = {
         ["Disponibilité", "7 j/7, 24 h/24"],
       ],
       reviewsTitle: "Avis Google",
-      reviewsText: "Les avis apparaîtront ici tels que Google les affiche, avec le nom, la date et un lien vers notre fiche.",
+      reviewsText: "Avis copiés tels quels depuis notre fiche Google le 5 décembre 2026.",
+      reviewsLink: "Lire tous les avis sur Google",
     },
     quote: { h2: "Demander une soumission", lead: "Décrivez votre projet. Nous vous répondons pour planifier l’évaluation gratuite." },
     stageAlt: "Maquette d’un triplex montréalais à l’heure bleue",
@@ -350,7 +351,7 @@ const fr: LocaleContent = {
       promise: "Quand votre système se déclenche, une centrale de surveillance partenaire reçoit le signal, à toute heure.",
       audience: ["residential", "commercial"],
       keyFacts: [
-        ["Centrale", "Centrale de surveillance partenaire : {partner}"],
+        ["Centrale", "Centrale de surveillance partenaire"],
         ["Disponibilité", "7 j/7, 24 h/24"],
         ["Communication", "Cellulaire ou internet"],
         ["Pour", "Résidentiel et commercial"],
@@ -784,7 +785,7 @@ const fr: LocaleContent = {
           ["Raison sociale", "{legal}"],
           ["Licence RBQ", "{rbq}"],
           ["Garantie", "2 ans, pièces et main-d’œuvre, sur toutes les installations et tous les produits"],
-          ["Adresse", "{address}"],
+          ["Établie à", "{address}"],
           ["Disponibilité", "7 j/7, 24 h/24"],
           ["Territoire", "{area}"],
         ],
@@ -806,7 +807,7 @@ const fr: LocaleContent = {
   contact: {
     meta: {
       title: "Nous joindre | Alarmes Pro Intec",
-      description: "Appelez Alarmes Pro Intec au 514 519-0826, 7 j/7, 24 h/24, ou écrivez à tech@alarmesprointec.ca. 8102, chemin McCubbin, Côte-Saint-Luc.",
+      description: "Appelez Alarmes Pro Intec au 514 519-0826, 7 j/7, 24 h/24, ou écrivez à tech@alarmesprointec.ca. Grand Montréal et régions avoisinantes.",
     },
     h1: "Nous joindre",
     lead: "Le téléphone est le moyen le plus rapide. Nous sommes disponibles 7 j/7, 24 h/24.",
@@ -816,7 +817,7 @@ const fr: LocaleContent = {
         dl: [
           ["Téléphone", "{phoneLink}"],
           ["Courriel", "{emailLink}"],
-          ["Adresse", "{address}"],
+          ["Établie à", "{address}"],
           ["Disponibilité", "7 j/7, 24 h/24"],
           ["Territoire", "{area}"],
         ],

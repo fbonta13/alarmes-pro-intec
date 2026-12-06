@@ -113,7 +113,7 @@ function Scene({ state, labelRoot }: { state: React.RefObject<ConfigState>; labe
       <color attach="background" args={[COLORS.sky]} />
       <Lights shadows={false} />
       <Plex m={m} shadows={false} />
-      <ContactShadows position={[0, 0.002, -0.5]} scale={[20, 26]} resolution={512} blur={2.4} opacity={0.42} far={10} frames={1} color="#08245C" />
+      <ContactShadows position={[0, 0.002, -0.5]} scale={[20, 26]} resolution={512} blur={2.4} opacity={0.38} far={10} frames={1} color="#3E4E66" />
       {Object.entries(CONFIG_SPOTS).map(([key, spots]) => (
         <group key={key} ref={(g) => { groups.current[key] = g; }} visible={false}>
           {spots.map((sp, i) => (

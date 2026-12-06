@@ -23,7 +23,7 @@ const en: LocaleContent = {
     footer: {
       tagline: "Alarm systems, cameras, monitoring and access control for homes and businesses.",
       servicesTitle: "Services",
-      companyTitle: "Company",
+      companyTitle: "About",
       contactTitle: "Contact",
       links: ["company", "residential", "commercial", "design", "faq", "contact", "privacy", "terms"],
       licence: "RBQ licence {rbq}",
@@ -215,7 +215,8 @@ const en: LocaleContent = {
         ["Availability", "24/7"],
       ],
       reviewsTitle: "Google reviews",
-      reviewsText: "Reviews will appear here exactly as Google shows them, with the name, the date and a link to our profile.",
+      reviewsText: "Reviews copied as written from our Google profile on December 5, 2026.",
+      reviewsLink: "Read all reviews on Google",
     },
     quote: { h2: "Request a quote", lead: "Tell us about your project. We’ll get back to you to book the free assessment." },
     stageAlt: "Model of a Montreal triplex at the blue hour",
@@ -349,7 +350,7 @@ const en: LocaleContent = {
       promise: "When your system goes off, a partner monitoring station receives the signal, at any hour.",
       audience: ["residential", "commercial"],
       keyFacts: [
-        ["Station", "Partner monitoring station: {partner}"],
+        ["Station", "Partner monitoring station"],
         ["Availability", "24/7"],
         ["Communication", "Cellular or internet"],
         ["For", "Residential and commercial"],
@@ -783,7 +784,7 @@ const en: LocaleContent = {
           ["Legal name", "{legal}"],
           ["RBQ licence", "{rbq}"],
           ["Warranty", "2 years, parts and labour, on all installations and products"],
-          ["Address", "{address}"],
+          ["Based in", "{address}"],
           ["Availability", "24/7"],
           ["Service area", "{area}"],
         ],
@@ -805,7 +806,7 @@ const en: LocaleContent = {
   contact: {
     meta: {
       title: "Contact | Alarmes Pro Intec",
-      description: "Call Alarmes Pro Intec at (514) 519-0826, 24/7, or email tech@alarmesprointec.ca. 8102 McCubbin Road, Côte-Saint-Luc, Quebec.",
+      description: "Call Alarmes Pro Intec at (514) 519-0826, 24/7, or email tech@alarmesprointec.ca. Greater Montreal and surrounding regions.",
     },
     h1: "Contact us",
     lead: "Calling is the fastest way. We’re available 24/7.",
@@ -815,7 +816,7 @@ const en: LocaleContent = {
         dl: [
           ["Phone", "{phoneLink}"],
           ["Email", "{emailLink}"],
-          ["Address", "{address}"],
+          ["Based in", "{address}"],
           ["Availability", "24/7"],
           ["Service area", "{area}"],
         ],
