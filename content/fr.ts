@@ -199,6 +199,15 @@ const fr: LocaleContent = {
     },
     quote: { h2: "Demander une soumission", lead: "Décrivez votre projet. Nous vous répondons pour planifier l’évaluation gratuite." },
     stageAlt: "Maquette d’un triplex montréalais à l’heure bleue",
+    stage: {
+      panel: "Panneau existant",
+      communicator: "Communicateur cellulaire",
+      camera: "Caméra tubulaire",
+      fov: "Champ de vision 105°",
+      appTitle: "Ma maison",
+      armed: "Système armé",
+      disarmed: "Système désarmé",
+    },
   },
 
   servicesIndex: {

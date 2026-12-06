@@ -184,6 +184,8 @@ export interface Home {
   proof: { h2: string; lead: string; dl: [string, string][]; reviewsTitle: string; reviewsText: string };
   quote: { h2: string; lead: string };
   stageAlt: string;
+  /** Short labels shown next to devices in the 3D stage (also present as page text). */
+  stage: { panel: string; communicator: string; camera: string; fov: string; appTitle: string; armed: string; disarmed: string };
 }
 
 export interface DesignStrings {

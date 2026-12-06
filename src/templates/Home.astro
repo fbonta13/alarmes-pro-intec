@@ -7,6 +7,7 @@ import { content } from '../lib/content.ts';
 import { href } from '../lib/routes.ts';
 import { facts, rich, todoMarker } from '../lib/text.ts';
 import { organization, website, webPage } from '../lib/schema.ts';
+import { typo } from '../lib/text.ts';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -17,13 +18,27 @@ const phone = facts.phone!.value as Record<string, string>;
 const reviews = facts.reviews!;
 const gbp = facts.googleBusinessProfile!;
 const jsonLd = [organization(locale), website(locale), webPage('home', locale, h.meta.title, h.meta.description)];
+const t = (x: string) => typo(x, locale);
+const stageData = JSON.stringify({
+  locale,
+  ch2: h.watch.items.map((i) => t(i.name)),
+  ch3: h.signal.path.map((p) => t(p.name)),
+  ch4: [t(h.stage.panel), t(h.stage.communicator)],
+  ch5: [t(h.stage.camera), t(h.stage.fov)],
+  ch6: h.smart.items.map((i) => t(i.name)),
+  ch7: h.business.items.slice(0, 2).map((i) => t(i.name)),
+  app: { title: t(h.stage.appTitle), armed: t(h.stage.armed), disarmed: t(h.stage.disarmed) },
+}).replace(/</g, '\\u003c');
 ---
 <Base locale={locale} id="home" title={h.meta.title} description={h.meta.description} night jsonLd={jsonLd}>
   <div class="nuit">
     <div class="wrap night-wrap">
+      <div class="stage" data-stage aria-hidden="true">
+        <div class="drawing"><PlexDrawing /></div>
+      </div>
       <div class="chapters">
         <!-- 1 Nightfall -->
-        <section class="hero" aria-labelledby="h-hero">
+        <section data-chapter="1" class="hero" aria-labelledby="h-hero">
           <h1 id="h-hero" class="t-display" set:html={r(h.hero.h1)} />
           <p class="t-lead soft" set:html={r(h.hero.lead)} />
           <div class="btn-row">
@@ -31,11 +46,10 @@ const jsonLd = [organization(locale), website(locale), webPage('home', locale, h
             <a class="btn btn-secondary" href={href('upgrade', locale)}>{h.hero.secondary}</a>
           </div>
           <p class="phone"><span set:html={r(h.hero.phoneLabel)} /> <a href={`tel:${phone.e164}`} class="nowrap">{phone[locale]}</a></p>
-          <div class="hero-drawing"><PlexDrawing /></div>
         </section>
 
         <!-- 2 Ce qui veille -->
-        <section class="chapter" id="ce-qui-veille" aria-labelledby="h-watch">
+        <section data-chapter="2" class="chapter" id="ce-qui-veille" aria-labelledby="h-watch">
           <h2 id="h-watch" class="t-h2" set:html={r(h.watch.h2)} />
           <p class="t-lead soft" set:html={r(h.watch.lead)} />
           <ul class="label-list chapter-body">
@@ -45,7 +59,7 @@ const jsonLd = [organization(locale), website(locale), webPage('home', locale, h
         </section>
 
         <!-- 3 Le signal -->
-        <section class="chapter" id="signal" aria-labelledby="h-signal">
+        <section data-chapter="3" class="chapter" id="signal" aria-labelledby="h-signal">
           <h2 id="h-signal" class="t-h2" set:html={r(h.signal.h2)} />
           <p class="t-lead soft" set:html={r(h.signal.lead)} />
           <ol class="path chapter-body">
@@ -58,7 +72,7 @@ const jsonLd = [organization(locale), website(locale), webPage('home', locale, h
         </section>
 
         <!-- 4 Gardez votre panneau -->
-        <section class="chapter" id="panneau" aria-labelledby="h-keep">
+        <section data-chapter="4" class="chapter" id="panneau" aria-labelledby="h-keep">
           <h2 id="h-keep" class="t-h2" set:html={r(h.keep.h2)} />
           <p class="t-lead soft" set:html={r(h.keep.lead)} />
           <form class="chapter-body stack" action={href('quote', locale)} method="get">
@@ -81,7 +95,7 @@ const jsonLd = [organization(locale), website(locale), webPage('home', locale, h
         </section>
 
         <!-- 5 Caméras -->
-        <section class="chapter" id="cameras" aria-labelledby="h-cam">
+        <section data-chapter="5" class="chapter" id="cameras" aria-labelledby="h-cam">
           <h2 id="h-cam" class="t-h2" set:html={r(h.cameras.h2)} />
           <p class="t-lead soft" set:html={r(h.cameras.lead)} />
           <dl class="facts chapter-body">
@@ -91,7 +105,7 @@ const jsonLd = [organization(locale), website(locale), webPage('home', locale, h
         </section>
 
         <!-- 6 Maison intelligente -->
-        <section class="chapter" id="maison-intelligente" aria-labelledby="h-smart">
+        <section data-chapter="6" class="chapter" id="maison-intelligente" aria-labelledby="h-smart">
           <h2 id="h-smart" class="t-h2" set:html={r(h.smart.h2)} />
           <p class="t-lead soft" set:html={r(h.smart.lead)} />
           <ul class="label-list chapter-body">
@@ -101,7 +115,7 @@ const jsonLd = [organization(locale), website(locale), webPage('home', locale, h
         </section>
 
         <!-- 7 Pour les commerces -->
-        <section class="chapter" id="commerces" aria-labelledby="h-biz">
+        <section data-chapter="7" class="chapter" id="commerces" aria-labelledby="h-biz">
           <h2 id="h-biz" class="t-h2" set:html={r(h.business.h2)} />
           <p class="t-lead soft" set:html={r(h.business.lead)} />
           <ul class="label-list chapter-body">
@@ -111,9 +125,6 @@ const jsonLd = [organization(locale), website(locale), webPage('home', locale, h
         </section>
       </div>
 
-      <div class="stage" aria-hidden="true">
-        <div class="drawing"><PlexDrawing /></div>
-      </div>
     </div>
   </div>
 
@@ -185,4 +196,8 @@ const jsonLd = [organization(locale), website(locale), webPage('home', locale, h
       </div>
     </section>
   </div>
+  <script type="application/json" id="stage-data" set:html={stageData} />
 </Base>
+<script>
+  import '../three/loader.ts';
+</script>

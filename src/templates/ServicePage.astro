@@ -2,7 +2,6 @@
 import type { Locale, ServiceId } from '../../content/types.ts';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import DeviceGlyph from '../components/DeviceGlyph.astro';
 import FormBlock from '../components/FormBlock.astro';
 import { content } from '../lib/content.ts';
 import { href } from '../lib/routes.ts';
@@ -10,6 +9,8 @@ import { rich, plain } from '../lib/text.ts';
 import { organization, webPage, breadcrumb, service as serviceLd, faqEntities } from '../lib/schema.ts';
 
 interface Props { locale: Locale; id: ServiceId }
+// Scene render that shows each service's device in place (same images as the low-tier posters).
+const RENDER: Record<ServiceId, number> = { upgrade: 4, alarm: 2, monitoring: 3, cameras: 5, smarthome: 6, fire: 7, access: 7 };
 const { locale, id } = Astro.props;
 const all = content(locale);
 const s = all.services[id];
@@ -42,7 +43,7 @@ const includedTitle = locale === 'fr' ? 'Ce qui est inclus' : 'What’s included
       </div>
     </div>
     <figure class="aside device-figure" style="align-self: start">
-      <DeviceGlyph kind={id} label={plain(s.deviceAlt, locale)} />
+      <img src={`/posters/ch${RENDER[id]}.webp`} width="900" height="900" loading="lazy" decoding="async" alt={plain(s.deviceAlt, locale)} />
     </figure>
   </header>
 

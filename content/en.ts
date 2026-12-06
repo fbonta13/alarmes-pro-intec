@@ -198,6 +198,15 @@ const en: LocaleContent = {
     },
     quote: { h2: "Request a quote", lead: "Tell us about your project. We’ll get back to you to book the free assessment." },
     stageAlt: "Model of a Montreal triplex at the blue hour",
+    stage: {
+      panel: "Existing panel",
+      communicator: "Cellular communicator",
+      camera: "Bullet camera",
+      fov: "105° field of view",
+      appTitle: "My home",
+      armed: "System armed",
+      disarmed: "System disarmed",
+    },
   },
 
   servicesIndex: {
