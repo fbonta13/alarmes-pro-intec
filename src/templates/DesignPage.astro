@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../../content/types.ts';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Configurator from '../islands/Configurator.tsx';
+import { content } from '../lib/content.ts';
+import { href } from '../lib/routes.ts';
+import { rich, deepTypo } from '../lib/text.ts';
+import { formProps } from '../lib/formProps.ts';
+import { organization, webPage, breadcrumb } from '../lib/schema.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const all = content(locale);
+const d = all.design;
+const r = (x: string) => rich(x, locale);
+const jsonLd = [organization(locale), webPage('design', locale, d.meta.title, d.meta.description), breadcrumb('design', locale)];
+const devicesTable = locale === 'fr' ? 'Appareils que l’outil peut proposer' : 'Devices the tool can suggest';
+---
+<Base locale={locale} id="design" title={d.meta.title} description={d.meta.description} jsonLd={jsonLd}>
+  <Breadcrumbs locale={locale} id="design" />
+  <header class="page-head wrap">
+    <h1 class="t-h1" set:html={r(d.h1)} />
+    <p class="t-lead" set:html={r(d.lead)} />
+  </header>
+  <section class="section" style="padding-top: 0; border-top: 0">
+    <div class="wrap split">
+      <div class="main needs-js">
+        <Configurator client:visible d={deepTypo(d, locale)} brands={all.brands.map((b) => ({ id: b.id, name: b.name }))} form={formProps(locale, href('design', locale))} quoteTitle={all.common.quoteTitle} />
+      </div>
+      <noscript>
+        <div class="main stack">
+          <p class="form-fallback" set:html={r(all.common.noscriptForm)} />
+          <table class="spec">
+            <caption>{devicesTable}</caption>
+            <tbody>
+              {Object.values(d.devices).map((dv) => <tr><th scope="row" set:html={r(dv.name)} /><td set:html={r(dv.where)} /></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </noscript>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,90 @@
+---
+import type { Locale, RouteId, Page, ServiceId } from '../../content/types.ts';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FormBlock from '../components/FormBlock.astro';
+import { content } from '../lib/content.ts';
+import { href } from '../lib/routes.ts';
+import { facts, rich, todoMarker } from '../lib/text.ts';
+import { organization, webPage, breadcrumb } from '../lib/schema.ts';
+
+interface Props { locale: Locale; id: Extract<RouteId, 'residential' | 'commercial' | 'company' | 'contact' | 'privacy' | 'terms'> }
+const { locale, id } = Astro.props;
+const all = content(locale);
+const p = all[id] as Page & { services?: ServiceId[] };
+const r = (x: string) => rich(x, locale);
+const jsonLd = [organization(locale), webPage(id, locale, p.meta.title, p.meta.description), breadcrumb(id, locale)];
+const photos = facts.installationPhotos!;
+const updated = locale === 'fr' ? 'Dernière mise à jour : 5 décembre 2026' : 'Last updated: December 5, 2026';
+---
+<Base locale={locale} id={id} title={p.meta.title} description={p.meta.description} jsonLd={jsonLd}>
+  <Breadcrumbs locale={locale} id={id} />
+  <header class="page-head wrap">
+    <h1 class="t-h1" set:html={r(p.h1)} />
+    <p class="t-lead" set:html={r(p.lead)} />
+  </header>
+
+  {p.services && (
+    <section class="section" aria-label={all.servicesIndex.h1} style="padding-top: 0; border-top: 0">
+      <div class="wrap">
+        <table class="index">
+          <tbody>
+            {p.services.map((sid) => (
+              <tr class={sid === 'upgrade' ? 'lead-row' : undefined}>
+                <td><a href={href(sid, locale)} set:html={r(all.services[sid].name)} /></td>
+                <td class="soft" set:html={r(all.services[sid].short)} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {p.sections.map((sec) => (
+    <section class="section" id={sec.id} aria-labelledby={`s-${sec.id ?? sec.h2.length}`}>
+      <div class="wrap split-head">
+        <h2 id={`s-${sec.id ?? sec.h2.length}`} class="t-h3" set:html={r(sec.h2)} />
+        <div class="body prose measure">
+          {sec.paras && !sec.list && sec.paras.map((x) => <p set:html={r(x)} />)}
+          {sec.list && sec.paras && <p set:html={r(sec.paras[0]!)} />}
+          {sec.list && <ul>{sec.list.map((x) => <li set:html={r(x)} />)}</ul>}
+          {sec.list && sec.paras && sec.paras.slice(1).map((x) => <p set:html={r(x)} />)}
+          {sec.dl && <dl class="facts">{sec.dl.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}</dl>}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {id === 'company' && (
+    <section class="section" aria-labelledby="s-photos">
+      <div class="wrap">
+        <h2 id="s-photos" class="t-h3">{locale === 'fr' ? 'Installations' : 'Installations'}</h2>
+        <div class="grid" style="margin-top: 24px; row-gap: 24px">
+          {[1, 2, 3].map(() => (
+            <div class="photo-ph" style="grid-column: span 12" set:html={photos.confirmed ? '' : todoMarker(photos.todo?.[locale] ?? '', locale)} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {id === 'contact' && (
+    <section class="section" id="soumission" aria-labelledby="h-quote">
+      <div class="wrap split">
+        <div class="main stack">
+          <h2 id="h-quote" class="t-h2">{all.common.quoteTitle}</h2>
+          <p class="t-lead soft" set:html={r(all.common.quoteLead)} />
+          <div style="margin-top: 32px"><FormBlock locale={locale} variant="short" sourcePage={href('contact', locale)} /></div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {(id === 'privacy' || id === 'terms') && (
+    <div class="wrap" style="padding-block: 32px"><p class="t-small soft">{updated}</p></div>
+  )}
+</Base>
+<style>
+  @media (min-width: 768px) { .photo-ph { grid-column: span 4 !important; } }
+</style>

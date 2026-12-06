@@ -1,0 +1,44 @@
+---
+import type { Locale, RouteId } from '../../content/types.ts';
+import { href, otherLocale, ROUTES, trail } from '../lib/routes.ts';
+import { content } from '../lib/content.ts';
+import { facts } from '../lib/text.ts';
+
+interface Props { locale: Locale; id: RouteId; night: boolean }
+const { locale, id, night } = Astro.props;
+const c = content(locale).common;
+const other = otherLocale(locale);
+const phone = facts.phone!.value as Record<string, string>;
+const active = new Set(trail(id));
+---
+<header class:list={['site-header', { nuit: night }]}>
+  <div class="wrap bar">
+    <a class="logo" href={href('home', locale)} aria-label="Alarmes Pro Intec, accueil">
+      <img src={night ? '/brand/prointec-logo-white.svg' : '/brand/prointec-logo.svg'} alt="Alarmes Pro Intec" width="168" height="44" />
+    </a>
+    <nav class="nav-main" aria-label={locale === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+      <ul>
+        {c.nav.map((n) => (
+          <li><a href={href(n.id, locale)} aria-current={active.has(n.id) && n.id === id ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="header-end">
+      <a class="lang" href={ROUTES[id][other]} hreflang={other === 'fr' ? 'fr-CA' : 'en-CA'} lang={other === 'fr' ? 'fr-CA' : 'en-CA'} aria-label={c.langSwitch.aria}>{c.langSwitch.label}</a>
+      <a class="tel" href={`tel:${phone.e164}`}><span class="visually-hidden">{c.callLabel} </span>{phone[locale]}</a>
+      <a class="btn btn-primary" href={href('quote', locale)}>{c.ctaQuote}</a>
+      <details class="menu">
+        <summary>{c.menu}</summary>
+        <div class="menu-panel">
+          <nav aria-label={locale === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+            <ul>
+              {c.nav.map((n) => <li><a href={href(n.id, locale)}>{n.label}</a></li>)}
+              <li><a href={href('contact', locale)}>{content(locale).contact.h1}</a></li>
+              <li><a href={href('quote', locale)}>{c.ctaQuote}</a></li>
+            </ul>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

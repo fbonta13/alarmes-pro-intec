@@ -1,0 +1,188 @@
+---
+import type { Locale } from '../../content/types.ts';
+import Base from '../layouts/Base.astro';
+import PlexDrawing from '../components/PlexDrawing.astro';
+import FormBlock from '../components/FormBlock.astro';
+import { content } from '../lib/content.ts';
+import { href } from '../lib/routes.ts';
+import { facts, rich, todoMarker } from '../lib/text.ts';
+import { organization, website, webPage } from '../lib/schema.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const all = content(locale);
+const h = all.home;
+const r = (s: string) => rich(s, locale);
+const phone = facts.phone!.value as Record<string, string>;
+const reviews = facts.reviews!;
+const gbp = facts.googleBusinessProfile!;
+const jsonLd = [organization(locale), website(locale), webPage('home', locale, h.meta.title, h.meta.description)];
+---
+<Base locale={locale} id="home" title={h.meta.title} description={h.meta.description} night jsonLd={jsonLd}>
+  <div class="nuit">
+    <div class="wrap night-wrap">
+      <div class="chapters">
+        <!-- 1 Nightfall -->
+        <section class="hero" aria-labelledby="h-hero">
+          <h1 id="h-hero" class="t-display" set:html={r(h.hero.h1)} />
+          <p class="t-lead soft" set:html={r(h.hero.lead)} />
+          <div class="btn-row">
+            <a class="btn btn-primary" href={href('quote', locale)}>{h.hero.primary}</a>
+            <a class="btn btn-secondary" href={href('upgrade', locale)}>{h.hero.secondary}</a>
+          </div>
+          <p class="phone"><span set:html={r(h.hero.phoneLabel)} /> <a href={`tel:${phone.e164}`} class="nowrap">{phone[locale]}</a></p>
+          <div class="hero-drawing"><PlexDrawing /></div>
+        </section>
+
+        <!-- 2 Ce qui veille -->
+        <section class="chapter" id="ce-qui-veille" aria-labelledby="h-watch">
+          <h2 id="h-watch" class="t-h2" set:html={r(h.watch.h2)} />
+          <p class="t-lead soft" set:html={r(h.watch.lead)} />
+          <ul class="label-list chapter-body">
+            {h.watch.items.map((it) => <li><span class="name" set:html={r(it.name)} /><span class="where" set:html={r(it.where)} /></li>)}
+          </ul>
+          <p style="margin-top: 24px" set:html={r(h.watch.wireless)} />
+        </section>
+
+        <!-- 3 Le signal -->
+        <section class="chapter" id="signal" aria-labelledby="h-signal">
+          <h2 id="h-signal" class="t-h2" set:html={r(h.signal.h2)} />
+          <p class="t-lead soft" set:html={r(h.signal.lead)} />
+          <ol class="path chapter-body">
+            {h.signal.path.map((s) => <li><strong set:html={r(s.name)} /><span class="soft" set:html={r(s.text)} /></li>)}
+          </ol>
+          <div class="chapter-body stack">
+            <h3 class="t-h3" set:html={r(h.signal.outage.h2)} />
+            {h.signal.outage.text.map((p) => <p set:html={r(p)} />)}
+          </div>
+        </section>
+
+        <!-- 4 Gardez votre panneau -->
+        <section class="chapter" id="panneau" aria-labelledby="h-keep">
+          <h2 id="h-keep" class="t-h2" set:html={r(h.keep.h2)} />
+          <p class="t-lead soft" set:html={r(h.keep.lead)} />
+          <form class="chapter-body stack" action={href('quote', locale)} method="get">
+            <input type="hidden" name="service" value="upgrade" />
+            <fieldset class="field">
+              <legend set:html={r(h.keep.legend)} />
+              <div class="choices">
+                {all.brands.map((b) => (
+                  <label class="choice"><input type="radio" name="marque" value={b.id} />{b.name}</label>
+                ))}
+                <label class="choice"><input type="radio" name="marque" value="unknown" />{all.common.form.brandUnknown}</label>
+              </div>
+            </fieldset>
+            <div><button type="submit" class="btn btn-primary">{h.keep.cta}</button></div>
+          </form>
+          <ul class="chapter-body prose" style="padding-left: 1.1em">
+            {h.keep.points.map((p) => <li set:html={r(p)} />)}
+          </ul>
+          <p style="margin-top: 24px" set:html={r(h.keep.more)} />
+        </section>
+
+        <!-- 5 Caméras -->
+        <section class="chapter" id="cameras" aria-labelledby="h-cam">
+          <h2 id="h-cam" class="t-h2" set:html={r(h.cameras.h2)} />
+          <p class="t-lead soft" set:html={r(h.cameras.lead)} />
+          <dl class="facts chapter-body">
+            {h.cameras.dl.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}
+          </dl>
+          <p style="margin-top: 24px" set:html={r(h.cameras.more)} />
+        </section>
+
+        <!-- 6 Maison intelligente -->
+        <section class="chapter" id="maison-intelligente" aria-labelledby="h-smart">
+          <h2 id="h-smart" class="t-h2" set:html={r(h.smart.h2)} />
+          <p class="t-lead soft" set:html={r(h.smart.lead)} />
+          <ul class="label-list chapter-body">
+            {h.smart.items.map((it) => <li><span class="name" set:html={r(it.name)} /><span class="where" set:html={r(it.text)} /></li>)}
+          </ul>
+          <p style="margin-top: 24px" set:html={r(h.smart.more)} />
+        </section>
+
+        <!-- 7 Pour les commerces -->
+        <section class="chapter" id="commerces" aria-labelledby="h-biz">
+          <h2 id="h-biz" class="t-h2" set:html={r(h.business.h2)} />
+          <p class="t-lead soft" set:html={r(h.business.lead)} />
+          <ul class="label-list chapter-body">
+            {h.business.items.map((it) => <li><span class="name" set:html={r(it.name)} /><span class="where" set:html={r(it.text)} /></li>)}
+          </ul>
+          <p style="margin-top: 24px" set:html={r(h.business.more)} />
+        </section>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="drawing"><PlexDrawing /></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="morning">
+    <!-- 8 Comment ça se passe -->
+    <section class="section" id="processus" aria-labelledby="h-process" style="border-top: 0">
+      <div class="wrap">
+        <div class="split-head">
+          <h2 id="h-process" class="t-h2" set:html={r(h.process.h2)} />
+          <p class="body t-lead soft" set:html={r(h.process.lead)} />
+        </div>
+        <ol class="steps" style="margin-top: 48px">
+          {all.steps.map((s) => <li><h3 set:html={r(s.title)} /><p class="soft" set:html={r(s.text)} /></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9 Les garanties -->
+    <section class="section" id="garanties" aria-labelledby="h-proof">
+      <div class="wrap split-head">
+        <div>
+          <h2 id="h-proof" class="t-h2" set:html={r(h.proof.h2)} />
+          <p class="t-lead soft" style="margin-top: 16px" set:html={r(h.proof.lead)} />
+        </div>
+        <div class="body stack-lg">
+          <dl class="facts">
+            {h.proof.dl.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}
+          </dl>
+          <div class="stack">
+            <h3 class="t-h3" set:html={r(h.proof.reviewsTitle)} />
+            {reviews.confirmed && Array.isArray(reviews.value) && reviews.value.length > 0 ? (
+              <ul class="stack" style="list-style: none; padding: 0">
+                {(reviews.value as { author: string; date: string; text: string }[]).map((rv) => (
+                  <li>
+                    <blockquote><p>{rv.text}</p></blockquote>
+                    <p class="t-small soft">{rv.author}, <time datetime={rv.date}>{new Date(rv.date).toLocaleDateString(locale === 'fr' ? 'fr-CA' : 'en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}</time></p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="todo-block stack">
+                <p set:html={todoMarker(reviews.todo?.[locale] ?? '', locale)} />
+                <p class="soft" set:html={r(h.proof.reviewsText)} />
+              </div>
+            )}
+            {gbp.confirmed && gbp.value ? (
+              <p><a href={gbp.value as string} rel="noopener">{locale === 'fr' ? 'Voir tous les avis sur Google' : 'See all reviews on Google'}</a></p>
+            ) : (
+              <p set:html={todoMarker(gbp.todo?.[locale] ?? '', locale)} />
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Soumission -->
+    <section class="section" id="soumission" aria-labelledby="h-quote">
+      <div class="wrap split">
+        <div class="main stack">
+          <h2 id="h-quote" class="t-h2" set:html={r(h.quote.h2)} />
+          <p class="t-lead soft" set:html={r(h.quote.lead)} />
+          <div style="margin-top: 32px"><FormBlock locale={locale} variant="short" sourcePage={href('home', locale)} /></div>
+        </div>
+        <aside class="aside" aria-label={all.contact.h1}>
+          <dl class="facts" style="grid-template-columns: 1fr">
+            {all.contact.sections[0]!.dl!.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </div>
+</Base>

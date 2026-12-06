@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { content } from '../lib/content.ts';
+import { href } from '../lib/routes.ts';
+const fr = content('fr');
+const en = content('en');
+const links = ['home', 'services', 'upgrade', 'faq', 'quote', 'contact'] as const;
+const label = (l: 'fr' | 'en', id: (typeof links)[number]) => id === 'home' ? content(l).common.breadcrumbHome : id === 'upgrade' ? content(l).services.upgrade.name : id === 'quote' ? content(l).quote.h1 : id === 'contact' ? content(l).contact.h1 : id === 'faq' ? 'FAQ' : content(l).servicesIndex.h1;
+---
+<Base locale="fr" id="404" title={fr.notFound.title} description={fr.notFound.text} noindex>
+  <header class="page-head wrap">
+    <h1 class="t-h1">{fr.notFound.h1}</h1>
+    <p class="t-lead">{fr.notFound.text}</p>
+    <ul class="link-row" style="margin-top: 24px">{links.map((id) => <li><a href={href(id, 'fr')}>{label('fr', id)}</a></li>)}</ul>
+  </header>
+  <section class="section" lang="en-CA">
+    <div class="wrap">
+      <h2 class="t-h2">{en.notFound.h1}</h2>
+      <p class="t-lead" style="margin-top: 16px">{en.notFound.text}</p>
+      <ul class="link-row" style="margin-top: 24px">{links.map((id) => <li><a href={href(id, 'en')}>{label('en', id)}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>

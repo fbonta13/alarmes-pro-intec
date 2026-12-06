@@ -1,0 +1,15 @@
+---
+import type { Locale } from '../../content/types.ts';
+import { href } from '../lib/routes.ts';
+import { content } from '../lib/content.ts';
+import { facts } from '../lib/text.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = content(locale).common;
+const phone = facts.phone!.value as Record<string, string>;
+---
+<nav class="mobile-bar" aria-label={locale === 'fr' ? 'Actions rapides' : 'Quick actions'}>
+  <a href={`tel:${phone.e164}`}>{c.mobileCall}<span class="visually-hidden"> {phone[locale]}</span></a>
+  <a href={href('quote', locale)}>{c.mobileQuote}</a>
+</nav>

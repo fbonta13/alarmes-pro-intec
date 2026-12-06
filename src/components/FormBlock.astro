@@ -1,0 +1,17 @@
+---
+import type { Locale } from '../../content/types.ts';
+import QuoteForm from '../islands/QuoteForm.tsx';
+import { formProps } from '../lib/formProps.ts';
+import { content } from '../lib/content.ts';
+import { rich } from '../lib/text.ts';
+
+interface Props { locale: Locale; variant: 'short' | 'full'; presetService?: string; sourcePage: string }
+const { locale, variant, presetService, sourcePage } = Astro.props;
+const props = formProps(locale, sourcePage);
+---
+<div class="needs-js">
+  <QuoteForm client:visible {...props} variant={variant} presetService={presetService} />
+</div>
+<noscript>
+  <p class="form-fallback" set:html={rich(content(locale).common.noscriptForm, locale)} />
+</noscript>

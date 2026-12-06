@@ -1,0 +1,203 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/index.php/services-alarmes",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/services-alarmes/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/q-a",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/q-a/",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/contact",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/contact/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/our_services/cameras-de-surveillance",
+      "destination": "/services/cameras/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/our_services/cameras-de-surveillance/",
+      "destination": "/services/cameras/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/services_2/systemes-alarme",
+      "destination": "/services/systeme-alarme/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/services_2/systemes-alarme/",
+      "destination": "/services/systeme-alarme/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/promotions-alarmes-montreal",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/promotions-alarmes-montreal/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/services",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/services/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/index.php/elements_list/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/team/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/the7_team/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/the7_project/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/project/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/clients/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/services_2/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/our_services/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/services-2/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/about-1/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/:agency(agency.*)",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/portfolio-1/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/contact__old/",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/blog/:path*",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/index.php/services-alarmes/service/:path*",
+      "destination": "/api/gone"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/og/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

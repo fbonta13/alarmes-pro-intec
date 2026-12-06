@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import type { Locale, RouteId } from '../../content/types.ts';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { abs, href, ROUTES } from '../lib/routes.ts';
+import { plain } from '../lib/text.ts';
+import { content } from '../lib/content.ts';
+import { graph } from '../lib/schema.ts';
+
+interface Props {
+  locale: Locale;
+  id: RouteId | '404';
+  title: string;
+  description: string;
+  night?: boolean;
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+const { locale, id, title, description, night = false, jsonLd = [], noindex = false } = Astro.props;
+const c = content(locale);
+const t = plain(title, locale);
+const d = plain(description, locale);
+const isRoute = id !== '404';
+const canonical = isRoute ? abs(href(id, locale)) : undefined;
+const alt = isRoute ? { fr: abs(ROUTES[id].fr), en: abs(ROUTES[id].en) } : undefined;
+const ogImage = abs(`/og/${locale}/${isRoute ? id : 'home'}.png`);
+const isPreview = process.env.VERCEL_ENV !== 'production';
+---
+<!doctype html>
+<html lang={locale === 'fr' ? 'fr-CA' : 'en-CA'} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
+    <title>{t}</title>
+    <meta name="description" content={d} />
+    {noindex || isPreview ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alt && <link rel="alternate" hreflang="fr-CA" href={alt.fr} />}
+    {alt && <link rel="alternate" hreflang="en-CA" href={alt.en} />}
+    {alt && <link rel="alternate" hreflang="x-default" href={alt.fr} />}
+    <link rel="preload" href="/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={night ? '#0D3B8C' : '#EEF3F7'} />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alarmes Pro Intec" />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_CA' : 'en_CA'} />
+    <meta property="og:locale:alternate" content={locale === 'fr' ? 'en_CA' : 'fr_CA'} />
+    <meta property="og:title" content={t} />
+    <meta property="og:description" content={d} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={plain(c.home.stageAlt, locale)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="geo.region" content="CA-QC" />
+    <meta name="geo.placename" content="Côte-Saint-Luc" />
+    {jsonLd.length > 0 && <script type="application/ld+json" set:html={graph(jsonLd)} />}
+  </head>
+  <body class={night ? 'is-night' : ''}>
+    <a class="skip" href="#contenu">{c.common.skip}</a>
+    <Header locale={locale} id={isRoute ? id : 'home'} night={night} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <MobileBar locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,51 @@
+---
+import type { Locale } from '../../content/types.ts';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { content } from '../lib/content.ts';
+import { href, SERVICE_IDS } from '../lib/routes.ts';
+import { rich } from '../lib/text.ts';
+import { organization, webPage, breadcrumb } from '../lib/schema.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const all = content(locale);
+const p = all.servicesIndex;
+const r = (x: string) => rich(x, locale);
+const aud = (a: string[]) => a.length === 2 ? all.common.serviceLabels.both : a[0] === 'residential' ? all.common.serviceLabels.residential : all.common.serviceLabels.commercial;
+const jsonLd = [
+  organization(locale),
+  { ...webPage('services', locale, p.meta.title, p.meta.description), mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: SERVICE_IDS.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://alarmesprointec.ca${href(id, locale)}`, name: all.services[id].name })),
+  } },
+  breadcrumb('services', locale),
+];
+---
+<Base locale={locale} id="services" title={p.meta.title} description={p.meta.description} jsonLd={jsonLd}>
+  <Breadcrumbs locale={locale} id="services" />
+  <header class="page-head wrap">
+    <h1 class="t-h1" set:html={r(p.h1)} />
+    <p class="t-lead" set:html={r(p.lead)} />
+  </header>
+  <section class="section" style="padding-top: 0; border-top: 0">
+    <div class="wrap">
+      <table class="index">
+        <thead><tr>{p.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {SERVICE_IDS.map((id) => {
+            const s = all.services[id];
+            return (
+              <tr class={id === 'upgrade' ? 'lead-row' : undefined}>
+                <td><a href={href(id, locale)} set:html={r(s.name)} /></td>
+                <td class="soft" set:html={r(s.short)} />
+                <td class="aud">{aud(s.audience)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p style="margin-top: 32px"><a href={href('design', locale)}>{all.design.h1}</a></p>
+    </div>
+  </section>
+</Base>

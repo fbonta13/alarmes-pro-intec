@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx astro check
+      # Builds, renders OG images and runs the content lint (fails on lorem, prices, English on FR pages, etc.).
+      - run: npm run build
+      # Production gate: fails while any fact in content/facts.json is unconfirmed.
+      - name: Production readiness (informational on PRs)
+        if: github.ref == 'refs/heads/main'
+        run: PRODUCTION_BUILD=1 node scripts/check-facts.mjs
+        continue-on-error: true

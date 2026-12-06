@@ -1,0 +1,34 @@
+---
+import type { Locale } from '../../content/types.ts';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FormBlock from '../components/FormBlock.astro';
+import { content } from '../lib/content.ts';
+import { href } from '../lib/routes.ts';
+import { rich } from '../lib/text.ts';
+import { organization, webPage, breadcrumb } from '../lib/schema.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const all = content(locale);
+const p = all.quote;
+const r = (x: string) => rich(x, locale);
+const jsonLd = [organization(locale), webPage('quote', locale, p.meta.title, p.meta.description), breadcrumb('quote', locale)];
+---
+<Base locale={locale} id="quote" title={p.meta.title} description={p.meta.description} jsonLd={jsonLd}>
+  <Breadcrumbs locale={locale} id="quote" />
+  <header class="page-head wrap">
+    <h1 class="t-h1" set:html={r(p.h1)} />
+    <p class="t-lead" set:html={r(p.lead)} />
+  </header>
+  <section class="section" style="padding-top: 0; border-top: 0">
+    <div class="wrap split">
+      <div class="main"><FormBlock locale={locale} variant="full" sourcePage={href('quote', locale)} /></div>
+      <aside class="aside">
+        <dl class="facts" style="grid-template-columns: 1fr">
+          {all.contact.sections[0]!.dl!.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,60 @@
+---
+import type { Locale } from '../../content/types.ts';
+import { href, SERVICE_IDS } from '../lib/routes.ts';
+import { content, labelFor } from '../lib/content.ts';
+import { rich, facts } from '../lib/text.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const all = content(locale);
+const c = all.common;
+const r = (s: string) => rich(s, locale);
+const social = [
+  facts.facebook?.confirmed ? { label: 'Facebook', url: facts.facebook.value as string } : null,
+  facts.instagram?.confirmed ? { label: 'Instagram', url: facts.instagram.value as string } : null,
+].filter(Boolean) as { label: string; url: string }[];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <img src="/brand/prointec-logo.svg" alt="Alarmes Pro Intec" width="168" height="44" loading="lazy" />
+        <p class="soft measure">{c.footer.tagline}</p>
+        <p set:html={r(c.footer.licence)} />
+      </div>
+      <nav aria-labelledby="f-services">
+        <h2 id="f-services">{c.footer.servicesTitle}</h2>
+        <ul>
+          {SERVICE_IDS.map((id) => <li><a href={href(id, locale)}>{all.services[id].name}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <h2 id="f-company">{c.footer.companyTitle}</h2>
+        <ul>
+          {c.footer.links.map((id) => <li><a href={href(id, locale)}>{labelFor(id, locale)}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h2>{c.footer.contactTitle}</h2>
+        <address class="stack" style="font-style: normal">
+          <p set:html={r('{phoneLink}')} />
+          <p set:html={r('{emailLink}')} />
+          <p set:html={r('{address}')} />
+          <p><span class="soft">{c.footer.hoursLabel} </span><span set:html={r('{hours}')} /></p>
+          <p><span class="soft">{c.footer.areaLabel} </span><span set:html={r('{area}')} /></p>
+        </address>
+        {social.length > 0 && (
+          <ul class="link-row" style="margin-top: 16px" aria-label={c.footer.social}>
+            {social.map((s) => <li><a href={s.url} rel="noopener me">{s.label}</a></li>)}
+          </ul>
+        )}
+      </div>
+    </div>
+    <div class="legal">
+      <p>© {year} <span set:html={r(c.footer.rights)} /></p>
+      <p><a href={href('privacy', locale)}>{all.privacy.h1}</a></p>
+      <p><a href={href('terms', locale)}>{all.terms.h1}</a></p>
+    </div>
+  </div>
+</footer>

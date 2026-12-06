@@ -1,0 +1,153 @@
+---
+import type { Locale, ServiceId } from '../../content/types.ts';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import DeviceGlyph from '../components/DeviceGlyph.astro';
+import FormBlock from '../components/FormBlock.astro';
+import { content } from '../lib/content.ts';
+import { href } from '../lib/routes.ts';
+import { rich, plain } from '../lib/text.ts';
+import { organization, webPage, breadcrumb, service as serviceLd, faqEntities } from '../lib/schema.ts';
+
+interface Props { locale: Locale; id: ServiceId }
+const { locale, id } = Astro.props;
+const all = content(locale);
+const s = all.services[id];
+const r = (x: string) => rich(x, locale);
+const faqs = s.faq.map((fid) => all.faq.items.find((i) => i.id === fid)!).filter(Boolean);
+const aud = s.audience.length === 2 ? all.common.serviceLabels.both : s.audience[0] === 'residential' ? all.common.serviceLabels.residential : all.common.serviceLabels.commercial;
+const page = webPage(id, locale, s.meta.title, s.meta.description);
+const jsonLd = [
+  organization(locale),
+  { ...page, mainEntity: { '@id': `${page.url}#service` }, hasPart: faqs.length ? { '@type': 'FAQPage', mainEntity: faqEntities(faqs, locale) } : undefined },
+  serviceLd(s, locale),
+  breadcrumb(id, locale),
+];
+const forWhoLabels = locale === 'fr'
+  ? { h2: 'Pour qui', residential: 'Maisons', commercial: 'Commerces' }
+  : { h2: 'Who it’s for', residential: 'Homes', commercial: 'Businesses' };
+const includedTitle = locale === 'fr' ? 'Ce qui est inclus' : 'What’s included';
+---
+<Base locale={locale} id={id} title={s.meta.title} description={s.meta.description} jsonLd={jsonLd}>
+  <Breadcrumbs locale={locale} id={id} />
+  <header class="page-head wrap split">
+    <div class="main">
+      <h1 class="t-h1" set:html={r(s.h1)} />
+      <p class="t-lead" set:html={r(s.promise)} />
+      <dl class="facts" style="margin-top: 40px">
+        {s.keyFacts.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}
+      </dl>
+      <div class="btn-row" style="margin-top: 32px">
+        <a class="btn btn-primary" href="#soumission">{all.common.ctaQuote}</a>
+      </div>
+    </div>
+    <figure class="aside device-figure" style="align-self: start">
+      <DeviceGlyph kind={id} label={plain(s.deviceAlt, locale)} />
+    </figure>
+  </header>
+
+  <section class="section" aria-labelledby="inclus">
+    <div class="wrap split">
+      <div class="main prose">
+        {s.intro.map((p) => <p set:html={r(p)} />)}
+        <h2 id="inclus" class="t-h3" style="margin-top: 40px">{includedTitle}</h2>
+        <ul>{s.included.map((it) => <li set:html={r(it)} />)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label={plain(s.specTitle, locale)}>
+    <div class="wrap split">
+      <div class="main">
+        <table class="spec">
+          <caption set:html={r(s.specTitle)} />
+          <tbody>
+            {s.spec.map(([k, v]) => <tr><th scope="row" set:html={r(k)} /><td set:html={r(v)} /></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {id === 'upgrade' && (
+    <section class="section" aria-labelledby="marques">
+      <div class="wrap split">
+        <div class="main">
+          <h2 id="marques" class="t-h2">{locale === 'fr' ? 'Votre marque de panneau' : 'Your panel brand'}</h2>
+          <div class="stack-lg" style="margin-top: 32px">
+            {all.brands.map((b) => (
+              <div id={b.id} class="stack">
+                <h3 class="t-h3">{b.name}</h3>
+                <p set:html={r(b.text)} />
+                <p><a href={`${href('quote', locale)}?service=upgrade&marque=${b.id}`}>{locale === 'fr' ? `Demander une soumission pour un panneau ${b.name}` : `Request a quote for a ${b.name} panel`}</a></p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {s.extra?.map((sec) => (
+    <section class="section" aria-labelledby={sec.id}>
+      <div class="wrap split">
+        <div class="main prose">
+          <h2 id={sec.id} class="t-h2" set:html={r(sec.h2)} />
+          {sec.paras?.map((p) => <p set:html={r(p)} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="pour-qui">
+    <div class="wrap split">
+      <div class="main stack">
+        <h2 id="pour-qui" class="t-h2">{forWhoLabels.h2}</h2>
+        <p class="soft">{aud}</p>
+        <dl class="facts">
+          {s.forWho.residential && <><dt>{forWhoLabels.residential}</dt><dd set:html={r(s.forWho.residential)} /></>}
+          {s.forWho.commercial && <><dt>{forWhoLabels.commercial}</dt><dd set:html={r(s.forWho.commercial)} /></>}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {faqs.length > 0 && (
+    <section class="section" aria-labelledby="faq">
+      <div class="wrap split">
+        <div class="main">
+          <h2 id="faq" class="t-h2">{all.common.faqTitle}</h2>
+          <div class="faq-list" style="margin-top: 32px">
+            {faqs.map((q) => (
+              <details>
+                <summary set:html={r(q.q)} />
+                <div class="answer">{q.a.map((p) => <p set:html={r(p)} />)}</div>
+              </details>
+            ))}
+          </div>
+          <p style="margin-top: 24px"><a href={href('faq', locale)}>{locale === 'fr' ? 'Toutes les questions' : 'All questions'}</a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" id="soumission" aria-labelledby="h-quote">
+    <div class="wrap split">
+      <div class="main stack">
+        <h2 id="h-quote" class="t-h2">{all.common.quoteTitle}</h2>
+        <p class="t-lead soft" set:html={r(all.common.quoteLead)} />
+        <div style="margin-top: 32px"><FormBlock locale={locale} variant="short" presetService={id} sourcePage={href(id, locale)} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lies">
+    <div class="wrap">
+      <h2 id="lies" class="t-h3">{all.common.related}</h2>
+      <ul class="link-row" style="margin-top: 16px">
+        {s.related.map((rid) => <li><a href={href(rid, locale)}>{all.services[rid].name}</a></li>)}
+        <li><a href={href('design', locale)}>{all.design.h1}</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+import type { GetStaticPaths } from 'astro';
+import type { Locale, RouteId, ServiceId } from '../../content/types.ts';
+import { ROUTES, ROUTE_IDS, isService } from '../lib/routes.ts';
+import Home from '../templates/Home.astro';
+import ServicesIndex from '../templates/ServicesIndex.astro';
+import ServicePage from '../templates/ServicePage.astro';
+import InfoPage from '../templates/InfoPage.astro';
+import FaqPage from '../templates/FaqPage.astro';
+import QuotePage from '../templates/QuotePage.astro';
+import DesignPage from '../templates/DesignPage.astro';
+
+export const getStaticPaths = (() => {
+  const out: { params: { path: string | undefined }; props: { id: RouteId; locale: Locale } }[] = [];
+  for (const id of ROUTE_IDS) {
+    for (const locale of ['fr', 'en'] as Locale[]) {
+      const p = ROUTES[id][locale].replace(/^\/|\/$/g, '');
+      out.push({ params: { path: p === '' ? undefined : p }, props: { id, locale } });
+    }
+  }
+  return out;
+}) satisfies GetStaticPaths;
+
+const { id, locale } = Astro.props;
+type Info = 'residential' | 'commercial' | 'company' | 'contact' | 'privacy' | 'terms';
+---
+{id === 'home' && <Home locale={locale} />}
+{id === 'services' && <ServicesIndex locale={locale} />}
+{isService(id) && <ServicePage locale={locale} id={id as ServiceId} />}
+{['residential', 'commercial', 'company', 'contact', 'privacy', 'terms'].includes(id) && <InfoPage locale={locale} id={id as Info} />}
+{id === 'faq' && <FaqPage locale={locale} />}
+{id === 'quote' && <QuotePage locale={locale} />}
+{id === 'design' && <DesignPage locale={locale} />}

@@ -1,0 +1,18 @@
+---
+import type { Locale, RouteId } from '../../content/types.ts';
+import { href, trail } from '../lib/routes.ts';
+import { labelFor } from '../lib/content.ts';
+
+interface Props { locale: Locale; id: RouteId }
+const { locale, id } = Astro.props;
+const items = trail(id);
+---
+<nav class="crumbs wrap" aria-label={locale === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'}>
+  <ol>
+    {items.map((r, i) => (
+      <li>
+        {i < items.length - 1 ? <a href={href(r, locale)}>{labelFor(r, locale)}</a> : <span aria-current="page">{labelFor(r, locale)}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
