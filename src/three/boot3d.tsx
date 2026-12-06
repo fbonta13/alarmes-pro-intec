@@ -22,7 +22,7 @@ function setupScroll(reduced: boolean) {
   const chapters = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'));
   const mobile = matchMedia('(max-width: 1023px)').matches;
   // The reading line: middle of the text column on desktop, middle of the area under the stage on phones.
-  const line = mobile ? '78%' : '55%';
+  const line = mobile ? '70%' : '55%';
   chapters.forEach((el) => {
     const n = Number(el.dataset.chapter);
     ScrollTrigger.create({
