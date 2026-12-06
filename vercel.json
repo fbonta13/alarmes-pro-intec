@@ -87,68 +87,6 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/index.php/elements_list/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/team/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/the7_team/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/the7_project/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/project/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/clients/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/services_2/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/our_services/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/services-2/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/about-1/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/:agency(agency.*)",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/portfolio-1/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/contact__old/",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/blog/:path*",
-      "destination": "/api/gone"
-    },
-    {
-      "source": "/index.php/services-alarmes/service/:path*",
-      "destination": "/api/gone"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
