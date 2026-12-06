@@ -1,6 +1,6 @@
 // Runs after first paint. Picks a tier, then either swaps static posters (low tier)
 // or lazy-loads the 3D stage. Kept tiny: the 3D code is a separate chunk.
-import { detectTier } from './tier.ts';
+import { detectTier, report } from './tier.ts';
 import type { Tier } from './types.ts';
 import { startPosters } from './posters.ts';
 
@@ -11,9 +11,12 @@ function start() {
   const q = new URLSearchParams(location.search);
   const poster = q.get('stage-poster');
   const forced = q.get('tier') as Tier | null;
-  const tier: Tier = poster ? 'high' : forced ?? detectTier();
-  if (tier === 'low') return startPosters(stage);
-  import('./boot3d.tsx').then((mod) => mod.boot(stage, tier, poster, !!forced)).catch(() => startPosters(stage));
+  const detected = poster ? { tier: 'high' as Tier, reason: 'poster render' } : forced ? { tier: forced, reason: 'forced by ?tier=' } : detectTier();
+  report(detected.tier, detected.reason);
+  if (detected.tier === 'low') return startPosters(stage);
+  import('./boot3d.tsx')
+    .then((mod) => mod.boot(stage, detected.tier, poster, !!forced))
+    .catch((e) => { report('low', `3D failed to load: ${e?.message ?? e}`); startPosters(stage); });
 }
 
 const idle = (fn: () => void) =>

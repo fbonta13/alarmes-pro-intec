@@ -1,14 +1,22 @@
+import { Component, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import Stage from './Stage.tsx';
 import { story, emit } from './state.ts';
-import { prefersReducedMotion } from './tier.ts';
+import { prefersReducedMotion, report } from './tier.ts';
 import { startPosters } from './posters.ts';
 import type { StageData, Tier } from './types.ts';
 
 gsap.registerPlugin(ScrollTrigger);
+
+class Guard extends Component<{ onError: (e: unknown) => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(e: unknown) { this.props.onError(e); }
+  render() { return this.state.failed ? null : this.props.children; }
+}
 
 function setupScroll(reduced: boolean) {
   const chapters = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'));
@@ -66,7 +74,14 @@ export function boot(stage: HTMLElement, tier: Tier, poster: string | null, forc
     lenis?.destroy();
     ScrollTrigger.getAll().forEach((t) => t.kill());
   };
+  const fallback = (why: string) => {
+    report('low', why);
+    story.tier = 'low';
+    queueMicrotask(() => { unmount(); stage.classList.remove('is-ready'); startPosters(stage); });
+  };
+  host.addEventListener('webglcontextlost', () => fallback('WebGL context lost'), true);
   root.render(
+    <Guard onError={(e) => fallback(`3D error: ${(e as Error)?.message ?? e}`)}>
     <Stage
       data={data}
       tier={tier}
@@ -76,14 +91,17 @@ export function boot(stage: HTMLElement, tier: Tier, poster: string | null, forc
         stage.classList.add('is-ready');
         if (poster) setTimeout(() => { (window as unknown as { __stageReady: boolean }).__stageReady = true; }, 900);
       }}
-      onDemote={(t) => {
+      onProbe={(t, fps) => report(t, `probe ${Math.round(fps)} fps at ${t}`)}
+      onDemote={(t, fps) => {
         story.tier = t;
+        report(t, `demoted after ${Math.round(fps)} fps`);
         if (t === 'low') { unmount(); stage.classList.remove('is-ready'); startPosters(stage); }
       }}
       onShot={() => {
         if (story.reduced) host.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
       }}
-    />,
+    />
+    </Guard>,
   );
   addEventListener('pagehide', unmount, { once: true });
 }

@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const logs = [];
+p.on('console', (m) => { if (m.text().startsWith('[stage]')) logs.push(m.text()); });
+p.on('pageerror', (e) => logs.push('pageerror ' + e.message));
+await p.goto('http://localhost:4321/?debug=stage', { waitUntil: 'load' });
+await p.waitForTimeout(15000);
+console.log(logs.join('\n'));
+console.log(await p.evaluate(() => JSON.stringify(window.__stage)));
+await b.close();

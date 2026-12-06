@@ -67,26 +67,47 @@ function Invalidator() {
   return null;
 }
 
-/** Measures real frame rate for ~1.2 s and demotes the tier if the device can't keep up. */
+/**
+ * Measures real rendering speed AFTER shaders are compiled and a short warm-up,
+ * using the median of 60 frame intervals (one slow frame can't skew it).
+ */
 function Probe({ onResult }: { onResult: (fps: number) => void }) {
-  const { invalidate } = useThree();
-  const frames = useRef(0);
-  const start = useRef(0);
-  const done = useRef(false);
+  const { gl, scene, camera, invalidate } = useThree();
+  const phase = useRef<'compile' | 'warm' | 'measure' | 'done'>('compile');
+  const warmUntil = useRef(0);
+  const last = useRef(0);
+  const samples = useRef<number[]>([]);
   useEffect(() => {
     let raf = 0;
-    const tick = () => { if (!done.current) { invalidate(); raf = requestAnimationFrame(tick); } };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [invalidate]);
+    let cancelled = false;
+    (async () => {
+      try { await gl.compileAsync(scene, camera); } catch { /* older drivers: compile happens on first frames */ }
+      if (cancelled) return;
+      phase.current = 'warm';
+      warmUntil.current = performance.now() + 700;
+      const tick = () => {
+        if (cancelled || phase.current === 'done') return;
+        invalidate();
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    })();
+    return () => { cancelled = true; cancelAnimationFrame(raf); };
+  }, [gl, scene, camera, invalidate]);
   useFrame(() => {
-    if (done.current) return;
+    if (phase.current === 'compile' || phase.current === 'done') return;
     const now = performance.now();
-    if (!start.current) { start.current = now; return; }
-    frames.current++;
-    if (now - start.current > 1200) {
-      done.current = true;
-      onResult((frames.current * 1000) / (now - start.current));
+    if (document.hidden) { last.current = 0; return; } // background tab: rAF is throttled, don't count it
+    if (phase.current === 'warm') {
+      if (now >= warmUntil.current) { phase.current = 'measure'; last.current = now; }
+      return;
+    }
+    if (last.current) samples.current.push(now - last.current);
+    last.current = now;
+    if (samples.current.length >= 60) {
+      phase.current = 'done';
+      const sorted = [...samples.current].sort((x, y) => x - y);
+      onResult(1000 / sorted[30]!);
     }
   });
   return null;
@@ -111,13 +132,15 @@ export interface StageProps {
   tier: Tier;
   labelRoot: HTMLElement;
   onReady: () => void;
-  onDemote: (t: Tier) => void;
+  onDemote: (t: Tier, fps: number) => void;
+  onProbe?: (tier: Tier, fps: number) => void;
   onShot: () => void;
   probe: boolean;
 }
 
-export default function Stage({ data, tier: initialTier, labelRoot, onReady, onDemote, onShot, probe }: StageProps) {
+export default function Stage({ data, tier: initialTier, labelRoot, onReady, onDemote, onProbe, onShot, probe }: StageProps) {
   const [tier, setTier] = useState<Tier>(initialTier);
+  const [probeRun, setProbeRun] = useState(0);
   const high = tier === 'high';
   const clip = useMemo(makeClip, []);
   const m = useMemo(() => makeMaterials(clip), [clip]);
@@ -167,11 +190,14 @@ export default function Stage({ data, tier: initialTier, labelRoot, onReady, onD
       <Invalidator />
       <Labels root={labelRoot} data={data} />
       <Ready onReady={onReady} />
-      {probe && (
+      {probe && probeRun < 3 && (
         <Probe
+          key={`${tier}-${probeRun}`}
           onResult={(fps) => {
-            if (fps < 28) onDemote('low');
-            else if (tier === 'high' && fps < 48) { setTier('mid'); onDemote('mid'); }
+            onProbe?.(tier, fps);
+            // Step down one tier at a time; posters only if the mid tier is also too slow.
+            if (tier === 'high' && fps < 48) { setTier('mid'); onDemote('mid', fps); setProbeRun((n) => n + 1); }
+            else if (tier === 'mid' && fps < 24) onDemote('low', fps);
           }}
         />
       )}
