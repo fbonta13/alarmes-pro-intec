@@ -131,6 +131,9 @@ const en: LocaleContent = {
         ],
         toggleOff: "Simulate a power outage",
         toggleOn: "Restore power",
+        statusOn: "Power on: the panel is powered and the signal travels over the internet and cellular.",
+        statusOff: "Power outage: the lights are off, the backup battery powers the panel and the signal keeps travelling over cellular.",
+        battery: "Backup battery",
       },
     },
     keep: {
@@ -144,6 +147,10 @@ const en: LocaleContent = {
         "For homes and businesses.",
       ],
       more: "[All about upgrades](@upgrade)",
+      ctaBrand: "Request a quote for a %s panel",
+      status: "%s panel: the communicator is added to the existing panel and the system shows up in the app.",
+      statusUnknown: "No problem: we check the brand at the free assessment.",
+      appConnected: "%s panel connected",
     },
     cameras: {
       h2: "Cameras",
@@ -157,6 +164,20 @@ const en: LocaleContent = {
         ["With the alarm", "Can trigger automations"],
       ],
       more: "[Security cameras](@cameras)",
+      lensLabel: "Lens angle",
+      lensStops: [
+        { deg: 30, text: "Narrow: sees far and in detail, like a driveway or a door at the back of the yard.", valuetext: "30 degrees, narrow" },
+        { deg: 105, text: "Wide standard: covers an entrance or a whole yard.", valuetext: "105 degrees, wide standard" },
+        { deg: 180, text: "Wide angle: covers an entire side of the building with one camera.", valuetext: "180 degrees, wide angle" },
+      ],
+      nightLegend: "Night vision",
+      nightBW: "Black-and-white",
+      nightColour: "Colour",
+      nightText: {
+        bw: "Black-and-white night vision: the night image is in greyscale.",
+        colour: "Colour night vision: the image keeps its colours at night.",
+      },
+      fovLabel: "%s° field of view",
     },
     smart: {
       h2: "Smart home",

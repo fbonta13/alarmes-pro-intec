@@ -24,12 +24,15 @@ const devicesTable = locale === 'fr' ? 'Appareils que l’outil peut proposer' :
     <p class="t-lead" set:html={r(d.lead)} />
   </header>
   <section class="section" style="padding-top: 0; border-top: 0">
-    <div class="wrap split">
-      <div class="main needs-js">
+    <div class="wrap cfg-layout">
+      <div class="cfg-stage" data-cfg-stage aria-hidden="true">
+        <img class="cfg-poster" src="/posters/ch6.webp" width="900" height="900" alt="" decoding="async" />
+      </div>
+      <div class="cfg-main needs-js">
         <Configurator client:visible d={deepTypo(d, locale)} brands={all.brands.map((b) => ({ id: b.id, name: b.name }))} form={formProps(locale, href('design', locale))} quoteTitle={all.common.quoteTitle} />
       </div>
       <noscript>
-        <div class="main stack">
+        <div class="cfg-main stack">
           <p class="form-fallback" set:html={r(all.common.noscriptForm)} />
           <table class="spec">
             <caption>{devicesTable}</caption>
@@ -42,3 +45,6 @@ const devicesTable = locale === 'fr' ? 'Appareils que l’outil peut proposer' :
     </div>
   </section>
 </Base>
+<script>
+  import '../three/configLoader.ts';
+</script>

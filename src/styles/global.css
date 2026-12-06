@@ -399,3 +399,28 @@ html.no-js .needs-js { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---------- Phase 3 controls ---------- */
+.control { display: grid; gap: var(--s-3); }
+.status-line { color: var(--fg-soft); font-size: 1rem; min-height: 1.55em; }
+.toggle { justify-self: start; gap: var(--s-3); }
+.toggle[aria-pressed='true'] { background: var(--neige); color: var(--heure-bleue); border-color: var(--neige); }
+.range { width: 100%; max-width: 26rem; accent-color: var(--givre); height: 32px; margin: 0; }
+.morning .range, .range:not(.nuit *) { accent-color: var(--bleu); }
+.range-ticks { display: flex; justify-content: space-between; max-width: 26rem; font-size: var(--t-small); color: var(--fg-soft); font-variant-numeric: tabular-nums; }
+.stage.is-bw .stage-canvas { filter: grayscale(1) contrast(1.08) brightness(1.05); transition: filter 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .stage.is-bw .stage-canvas { transition: none; } }
+
+/* ---------- /concevoir layout ---------- */
+.cfg-layout { display: grid; gap: var(--s-6); }
+.cfg-stage { position: relative; aspect-ratio: 1; max-height: 70vh; width: 100%; background: var(--heure-bleue); overflow: hidden; border-radius: var(--radius); }
+.cfg-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.5s ease; }
+.cfg-stage .stage-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease; }
+.cfg-stage.is-ready .stage-canvas { opacity: 1; }
+.cfg-stage.is-ready .cfg-poster { opacity: 0; }
+@media (min-width: 1024px) {
+  .cfg-layout { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .cfg-main { grid-column: 1 / span 6; grid-row: 1; }
+  .cfg-stage { grid-column: 7 / span 6; grid-row: 1; position: sticky; top: calc(var(--header-h) + 24px); max-height: calc(100svh - var(--header-h) - 48px); }
+}
+@media (prefers-reduced-motion: reduce) { .cfg-poster, .cfg-stage .stage-canvas { transition: none; } }

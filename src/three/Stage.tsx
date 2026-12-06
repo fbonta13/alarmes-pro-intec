@@ -4,6 +4,7 @@ import { ContactShadows } from '@react-three/drei';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import Plex from './scene/Plex.tsx';
 import Devices from './scene/Devices.tsx';
+import Lights from './scene/Lights.tsx';
 import { makeClip, makeMaterials, COLORS, type Clip, type Materials } from './scene/materials.ts';
 import { framed, sceneState, shotAt } from './shots.ts';
 import { story, subscribe } from './state.ts';
@@ -13,7 +14,7 @@ import type { StageData, Tier } from './types.ts';
 const Bloom = lazy(() => import('./Bloom.tsx'));
 
 /** Applies camera shot, section cuts, window lights and the LED every rendered frame. */
-function Director({ clip, m, onShot }: { clip: Clip; m: Materials; onShot: (i: string) => void }) {
+function Director({ clip, m, onShot, spill }: { clip: Clip; m: Materials; onShot: (i: string) => void; spill: React.RefObject<THREE.PointLight | null> }) {
   const { camera, size } = useThree();
   const target = useMemo(() => new THREE.Vector3(), []);
   const last = useRef('');
@@ -43,6 +44,8 @@ function Director({ clip, m, onShot }: { clip: Clip; m: Materials; onShot: (i: s
     m.glassFloors[1]!.emissiveIntensity = dim(0.3, 0.0) * out;
     m.glassFloors[2]!.emissiveIntensity = dim(0.55, 0.55) * out;
     m.glassShop.emissiveIntensity = 1.1 * out;
+    m.glassBack.emissiveIntensity = 0.25 * out;
+    if (spill.current) spill.current.intensity = 6 * out;
     const ledOn = THREE.MathUtils.clamp((k - 0.85) / 0.15, 0, 1);
     m.led.color.set(COLORS.led).multiplyScalar(0.2 + 2.8 * ledOn);
   });
@@ -143,6 +146,7 @@ export default function Stage({ data, tier: initialTier, labelRoot, onReady, onD
   const [probeRun, setProbeRun] = useState(0);
   const high = tier === 'high';
   const clip = useMemo(makeClip, []);
+  const spill = useRef<THREE.PointLight>(null);
   const m = useMemo(() => makeMaterials(clip), [clip]);
   useEffect(() => () => {
     Object.values(m).flat().forEach((mat) => {
@@ -163,30 +167,11 @@ export default function Stage({ data, tier: initialTier, labelRoot, onReady, onD
       aria-hidden="true"
     >
       <color attach="background" args={[COLORS.sky]} />
-      {/* Authored lighting: cool moon key from upper left, faint sky fill, warm window spill. */}
-      <hemisphereLight args={['#A9BCE6', '#2A4F9A', 0.9]} />
-      <directionalLight
-        position={[-14, 22, 16]}
-        intensity={2.6}
-        color="#DDE6FF"
-        castShadow={high}
-        shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-16}
-        shadow-camera-right={16}
-        shadow-camera-top={16}
-        shadow-camera-bottom={-16}
-        shadow-camera-near={1}
-        shadow-camera-far={70}
-        shadow-bias={-0.0004}
-        shadow-normalBias={0.02}
-      />
-      <directionalLight position={[18, 8, -10]} intensity={0.55} color="#B8C8EE" />
-      <directionalLight position={[10, 6, 20]} intensity={0.45} color="#FFE6C8" />
-      <pointLight position={[0, 1.6, 8]} intensity={6} distance={9} decay={2} color={COLORS.warm} />
+      <Lights shadows={high} spill={spill} />
       <Plex m={m} shadows={high} />
       <Devices m={m} data={data} shadows={high} />
       <ContactShadows position={[0, 0.002, -0.5]} scale={[20, 26]} resolution={high ? 1024 : 512} blur={2.4} opacity={0.42} far={10} frames={1} color="#08245C" />
-      <Director clip={clip} m={m} onShot={onShot} />
+      <Director clip={clip} m={m} onShot={onShot} spill={spill} />
       <Invalidator />
       <Labels root={labelRoot} data={data} />
       <Ready onReady={onReady} />

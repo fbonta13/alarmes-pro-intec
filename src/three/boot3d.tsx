@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import Stage from './Stage.tsx';
-import { story, emit } from './state.ts';
+import { story, emit, subscribe } from './state.ts';
 import { prefersReducedMotion, report } from './tier.ts';
 import { startPosters } from './posters.ts';
 import type { StageData, Tier } from './types.ts';
@@ -49,6 +49,30 @@ function nightfall(reduced: boolean) {
   try { localStorage.setItem('pi-nightfall', '1'); } catch { /* ignore */ }
 }
 
+/** Mirrors the page controls (src/scripts/homeControls.ts) into the scene. */
+function listenControls(stage: HTMLElement) {
+  type C = { power: boolean; brand: string | null; brandName: string | null; lens: number; nightColour: boolean };
+  const apply = (c: C, animate: boolean) => {
+    const brandChanged = c.brand !== story.brand;
+    story.power = c.power;
+    story.lens = c.lens;
+    story.nightColour = c.nightColour;
+    story.brand = c.brand;
+    story.brandName = c.brandName;
+    if (brandChanged && c.brand) {
+      gsap.killTweensOf(story, 'seat');
+      if (!animate || story.reduced) story.seat = 1;
+      else { story.seat = 0; gsap.to(story, { seat: 1, duration: 1.2, ease: 'power2.inOut', onUpdate: emit }); }
+    }
+    emit();
+  };
+  const initial = (window as unknown as { __stageControls?: C }).__stageControls;
+  if (initial) apply(initial, false);
+  window.addEventListener('stage:set', (e) => apply((e as CustomEvent<C>).detail, true));
+  // B&W night vision tints the scene only while chapter 5 is on screen.
+  subscribe(() => stage.classList.toggle('is-bw', !story.nightColour && story.T >= 3.9 && story.T < 5.1));
+}
+
 export function boot(stage: HTMLElement, tier: Tier, poster: string | null, forced = false) {
   const data = JSON.parse(document.getElementById('stage-data')!.textContent!) as StageData;
   story.tier = tier;
@@ -65,6 +89,7 @@ export function boot(stage: HTMLElement, tier: Tier, poster: string | null, forc
   } else {
     lenis = setupScroll(story.reduced);
     nightfall(story.reduced);
+    listenControls(stage);
   }
 
   const root = createRoot(host);

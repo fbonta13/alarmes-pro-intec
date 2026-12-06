@@ -82,6 +82,7 @@ export function sceneState(T: number) {
     phone: window_(T, 2.0, 4.0, 0.12),
     panel: Math.max(window_(T, 3.0, 4.0, 0.1), window_(T, 5.05, 6.0, 0.1)),
     communicatorSeat: ramp(T, 3.3, 3.55),
+    battery: window_(T, 2.0, 3.0, 0.12),
     appArmed: T > 3.6,
     camera: window_(T, 4.0, 5.0, 0.1),
     frustum: window_(T, 4.15, 4.95, 0.1),

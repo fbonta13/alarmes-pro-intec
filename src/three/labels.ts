@@ -4,9 +4,10 @@
 import * as THREE from 'three';
 import { CH3, CH4, CH5, CH7, SENSORS, SMART } from './scene/anchors.ts';
 import { window_ } from './shots.ts';
+import { story } from './state.ts';
 import type { StageData, Vec3 } from './types.ts';
 
-interface L { el: HTMLDivElement; at: THREE.Vector3; visible: (T: number) => number }
+interface L { el: HTMLDivElement; span: HTMLSpanElement; at: THREE.Vector3; visible: (T: number) => number; text?: () => string }
 
 export function createLabels(root: HTMLElement, data: StageData) {
   const layer = document.createElement('div');
@@ -14,7 +15,7 @@ export function createLabels(root: HTMLElement, data: StageData) {
   layer.setAttribute('aria-hidden', 'true');
   root.appendChild(layer);
   const list: L[] = [];
-  const add = (text: string | undefined, at: Vec3, visible: (T: number) => number) => {
+  const add = (text: string | undefined, at: Vec3, visible: (T: number) => number, dynamic?: () => string) => {
     if (!text) return;
     const el = document.createElement('div');
     el.className = 'lbl';
@@ -22,12 +23,14 @@ export function createLabels(root: HTMLElement, data: StageData) {
     card.textContent = text;
     el.appendChild(card);
     layer.appendChild(el);
-    list.push({ el, at: new THREE.Vector3(...at), visible });
+    list.push({ el, span: card, at: new THREE.Vector3(...at), visible, text: dynamic });
   };
   SENSORS.forEach((s, i) => add(data.ch2[i], s.at, (T) => window_(T, 1.35 + i * 0.075, 1.35 + i * 0.075 + 0.13, 0.03)));
   CH3.forEach((p, i) => add(data.ch3[i], p, (T) => window_(T, 2.25, 2.95, 0.06)));
   CH4.forEach((p, i) => add(data.ch4[i], p, (T) => window_(T, 3.2 + i * 0.25, 3.95, 0.05)));
-  CH5.forEach((p, i) => add(data.ch5[i], p, (T) => window_(T, 4.2, 4.95, 0.05)));
+  CH5.forEach((p, i) =>
+    add(data.ch5[i], p, (T) => window_(T, 4.2, 4.95, 0.05), i === 1 ? () => (data.ch5[1] ?? '').replace('%s', String(story.lens)) : undefined));
+  add(data.battery, [-1, 4.2, 5.7], (T) => (story.power ? 0 : window_(T, 2.1, 2.95, 0.05)));
   SMART.forEach((s, i) => add(data.ch6[i], s.at, (T) => window_(T, 5.2 + i * 0.12, 5.2 + i * 0.12 + 0.2, 0.03)));
   CH7.forEach((p, i) => add(data.ch7[i], p, (T) => window_(T, 6.45 + i * 0.1, 7.1, 0.05)));
 
@@ -37,6 +40,7 @@ export function createLabels(root: HTMLElement, data: StageData) {
       for (const l of list) {
         const a = l.visible(T);
         if (a < 0.02) { if (l.el.style.opacity !== '0') l.el.style.opacity = '0'; continue; }
+        if (l.text) { const txt = l.text(); if (l.span.textContent !== txt) l.span.textContent = txt; }
         v.copy(l.at).project(camera);
         const inView = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05;
         const x = (v.x * 0.5 + 0.5) * w;

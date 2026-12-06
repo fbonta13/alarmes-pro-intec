@@ -132,6 +132,9 @@ const fr: LocaleContent = {
         ],
         toggleOff: "Simuler une panne de courant",
         toggleOn: "Rétablir le courant",
+        statusOn: "Courant normal : le panneau est alimenté et le signal passe par internet et par le cellulaire.",
+        statusOff: "Panne de courant : les lumières sont éteintes, la pile de secours alimente le panneau et le signal continue de passer par le cellulaire.",
+        battery: "Pile de secours",
       },
     },
     keep: {
@@ -145,6 +148,10 @@ const fr: LocaleContent = {
         "Pour les maisons et les commerces.",
       ],
       more: "[Tout sur la mise à niveau](@upgrade)",
+      ctaBrand: "Demander une soumission pour un panneau %s",
+      status: "Panneau %s : le communicateur s’ajoute au panneau existant et le système apparaît dans l’application.",
+      statusUnknown: "Aucun problème : nous vérifions la marque lors de l’évaluation gratuite.",
+      appConnected: "Panneau %s relié",
     },
     cameras: {
       h2: "Caméras",
@@ -158,6 +165,20 @@ const fr: LocaleContent = {
         ["Avec l’alarme", "Peut déclencher des automatisations"],
       ],
       more: "[Caméras de surveillance](@cameras)",
+      lensLabel: "Angle de l’objectif",
+      lensStops: [
+        { deg: 30, text: "Étroit : voit loin et en détail, comme une allée ou une porte au fond de la cour.", valuetext: "30 degrés, étroit" },
+        { deg: 105, text: "Standard large : couvre une entrée ou une cour entière.", valuetext: "105 degrés, standard large" },
+        { deg: 180, text: "Grand angle : couvre tout un côté du bâtiment avec une seule caméra.", valuetext: "180 degrés, grand angle" },
+      ],
+      nightLegend: "Vision de nuit",
+      nightBW: "Noir et blanc",
+      nightColour: "Couleur",
+      nightText: {
+        bw: "Vision de nuit noir et blanc : l’image de nuit est en niveaux de gris.",
+        colour: "Vision de nuit couleur : l’image garde ses couleurs la nuit.",
+      },
+      fovLabel: "Champ de vision %s°",
     },
     smart: {
       h2: "Maison intelligente",

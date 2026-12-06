@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { DesignStrings } from '../../content/types.ts';
 import QuoteForm, { type QuoteFormProps } from './QuoteForm.tsx';
 
@@ -47,6 +47,14 @@ export default function Configurator({ d, brands, form, quoteTitle }: Props) {
   const active = concerns.filter((c) => property === 'business' || !BUSINESS_ONLY.has(c));
   const devices = useMemo(() => suggest(property, active, panel), [property, active.join(','), panel]);
   const config = { property_type: property || null, concerns: active, existing_panel: panel || null, devices };
+
+  // Tell the 3D stage (if loaded) what to place.
+  useEffect(() => {
+    const names = Object.fromEntries(devices.map((k) => [k, d.devices[k]?.name ?? k]));
+    const detail = { property, devices, names };
+    (window as unknown as { __cfg?: typeof detail }).__cfg = detail;
+    window.dispatchEvent(new CustomEvent('cfg:change', { detail }));
+  }, [property, devices.join(',')]);
 
   return (
     <div className="configurator stack-lg">

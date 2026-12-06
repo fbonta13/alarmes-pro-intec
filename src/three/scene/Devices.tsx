@@ -39,7 +39,7 @@ function SensorMesh({ kind, m }: { kind: string; m: Materials }) {
   }
 }
 
-function makeAppTexture(data: StageData, armed: boolean) {
+function makeAppTexture(data: StageData, armed: boolean, brandName: string | null = null) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 512;
   const g = c.getContext('2d')!;
@@ -51,6 +51,10 @@ function makeAppTexture(data: StageData, armed: boolean) {
   g.beginPath(); g.arc(128, 172, 14, Math.PI, 0); g.stroke();
   g.fillStyle = '#1E2630'; g.font = '600 22px system-ui, sans-serif'; g.textAlign = 'center';
   g.fillText(armed ? data.app.armed : data.app.disarmed, 128, 300);
+  if (brandName) {
+    g.font = '400 16px system-ui, sans-serif'; g.fillStyle = '#055BB0';
+    g.fillText(data.connected.replace('%s', brandName), 128, 328);
+  }
   g.textAlign = 'left'; g.fillStyle = '#D5DEE8';
   for (let i = 0; i < 4; i++) g.fillRect(22, 340 + i * 36, 212, 22);
   const t = new THREE.CanvasTexture(c);
@@ -119,7 +123,13 @@ export default function Devices({ m, data, shadows }: { m: Materials; data: Stag
   const screen = useRef<THREE.MeshBasicMaterial>(null);
 
   const appTex = useMemo(() => ({ off: makeAppTexture(data, false), on: makeAppTexture(data, true) }), [data]);
-  const cov = useMemo(() => coverageGeometry(105, 58, 7.5), []);
+  const brandTex = useRef<{ name: string; tex: THREE.CanvasTexture } | null>(null);
+  // Narrow lenses see farther; wide lenses cover more but nearer (true optics, simplified).
+  const covs = useMemo(() => ({
+    30: coverageGeometry(30, 18, 11),
+    105: coverageGeometry(105, 58, 7.5),
+    180: coverageGeometry(180, 90, 5),
+  }) as Record<number, THREE.BufferGeometry>, []);
 
   const threads = useMemo(() => {
     const cell = curve([[-1, 9.9, 0], [17, 13.8, -12], [27, 3.3, 2], [10, 2.3, 9]], 1);
@@ -161,10 +171,13 @@ export default function Devices({ m, data, shadows }: { m: Materials; data: Stag
     setScale(cabinet.current, s.panel > 0 && story.T < 4.5 ? s.panel : 0);
     if (communicator.current) {
       setScale(communicator.current, story.T < 4.5 ? s.panel : 0);
-      communicator.current.position.z = THREE.MathUtils.lerp(0.75, 0.08, s.communicatorSeat);
+      const seat = story.brand ? story.seat : s.communicatorSeat;
+      communicator.current.position.z = THREE.MathUtils.lerp(0.75, 0.08, seat);
     }
     setScale(camera.current, s.camera);
     if (frustum.current) {
+      const g = covs[story.lens] ?? covs[105]!;
+      if (frustum.current.geometry !== g) frustum.current.geometry = g;
       (frustum.current.material as THREE.MeshBasicMaterial).opacity = 0.13 * s.frustum;
       frustum.current.visible = s.frustum > 0.01;
     }
@@ -183,7 +196,15 @@ export default function Devices({ m, data, shadows }: { m: Materials; data: Stag
       bead.current.position.copy(threads.cell.getPointAt(u));
     }
     if (fireThreads.current) fireThreads.current.children.forEach((c) => drawn(c as THREE.Mesh, s.fireThreads * s.business(1)));
-    if (screen.current) screen.current.map = s.appArmed ? appTex.on : appTex.off;
+    if (screen.current) {
+      if (story.brandName && story.seat > 0.95) {
+        if (brandTex.current?.name !== story.brandName) {
+          brandTex.current?.tex.dispose();
+          brandTex.current = { name: story.brandName, tex: makeAppTexture(data, true, story.brandName) };
+        }
+        screen.current.map = brandTex.current.tex;
+      } else screen.current.map = s.appArmed ? appTex.on : appTex.off;
+    }
   });
 
   const sh = shadows;
@@ -243,7 +264,7 @@ export default function Devices({ m, data, shadows }: { m: Materials; data: Stag
         <group rotation={[-0.42, -0.35, 0]}>
           <mesh material={m.plastic} rotation={[Math.PI / 2, 0, 0]} scale={S}><cylinderGeometry args={[0.04, 0.045, 0.16, 16]} /></mesh>
           <mesh material={m.deviceDark} position={[0, 0, -0.18]} rotation={[Math.PI / 2, 0, 0]} scale={S}><cylinderGeometry args={[0.03, 0.03, 0.01, 16]} /></mesh>
-          <mesh ref={frustum} geometry={cov} material={m.coverage} position={[0, 0, -0.2]} />
+          <mesh ref={frustum} geometry={covs[105]} material={m.coverage} position={[0, 0, -0.2]} />
         </group>
         <mesh material={m.plastic} position={[0, 0.12, 0.12]} scale={S}><boxGeometry args={[0.05, 0.1, 0.05]} /></mesh>
       </group>

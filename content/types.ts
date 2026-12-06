@@ -174,10 +174,18 @@ export interface Home {
     h2: string;
     lead: string;
     path: { name: string; text: string }[];
-    outage: { h2: string; text: string[]; toggleOff: string; toggleOn: string };
+    outage: { h2: string; text: string[]; toggleOff: string; toggleOn: string; statusOn: string; statusOff: string; battery: string };
   };
-  keep: { h2: string; lead: string; legend: string; cta: string; points: string[]; more: string };
-  cameras: { h2: string; lead: string; dl: [string, string][]; more: string };
+  keep: {
+    h2: string; lead: string; legend: string; cta: string; points: string[]; more: string;
+    /** %s = brand name */ ctaBrand: string; status: string; statusUnknown: string; appConnected: string;
+  };
+  cameras: {
+    h2: string; lead: string; dl: [string, string][]; more: string;
+    lensLabel: string; lensStops: { deg: number; text: string; valuetext: string }[];
+    nightLegend: string; nightBW: string; nightColour: string; nightText: { bw: string; colour: string };
+    /** %s = degrees */ fovLabel: string;
+  };
   smart: { h2: string; lead: string; items: { name: string; text: string }[]; more: string };
   business: { h2: string; lead: string; items: { name: string; text: string }[]; more: string };
   process: { h2: string; lead: string };

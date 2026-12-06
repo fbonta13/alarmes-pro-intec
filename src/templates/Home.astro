@@ -24,7 +24,9 @@ const stageData = JSON.stringify({
   ch2: h.watch.items.map((i) => t(i.name)),
   ch3: h.signal.path.map((p) => t(p.name)),
   ch4: [t(h.stage.panel), t(h.stage.communicator)],
-  ch5: [t(h.stage.camera), t(h.stage.fov)],
+  ch5: [t(h.stage.camera), t(h.cameras.fovLabel)],
+  battery: t(h.signal.outage.battery),
+  connected: t(h.keep.appConnected),
   ch6: h.smart.items.map((i) => t(i.name)),
   ch7: h.business.items.slice(0, 2).map((i) => t(i.name)),
   app: { title: t(h.stage.appTitle), armed: t(h.stage.armed), disarmed: t(h.stage.disarmed) },
@@ -68,6 +70,10 @@ const stageData = JSON.stringify({
           <div class="chapter-body stack">
             <h3 class="t-h3" set:html={r(h.signal.outage.h2)} />
             {h.signal.outage.text.map((p) => <p set:html={r(p)} />)}
+            <div class="control needs-js">
+              <button type="button" class="btn btn-secondary toggle" aria-pressed="false" data-power aria-describedby="power-status" set:html={r(h.signal.outage.toggleOff)} />
+              <p id="power-status" class="status-line" aria-live="polite" data-on={t(h.signal.outage.statusOn)} data-off={t(h.signal.outage.statusOff)} set:html={r(h.signal.outage.statusOn)} />
+            </div>
           </div>
         </section>
 
@@ -81,12 +87,13 @@ const stageData = JSON.stringify({
               <legend set:html={r(h.keep.legend)} />
               <div class="choices">
                 {all.brands.map((b) => (
-                  <label class="choice"><input type="radio" name="marque" value={b.id} />{b.name}</label>
+                  <label class="choice"><input type="radio" name="marque" value={b.id} data-name={b.name} data-brand-radio />{b.name}</label>
                 ))}
-                <label class="choice"><input type="radio" name="marque" value="unknown" />{all.common.form.brandUnknown}</label>
+                <label class="choice"><input type="radio" name="marque" value="unknown" data-brand-radio />{all.common.form.brandUnknown}</label>
               </div>
             </fieldset>
-            <div><button type="submit" class="btn btn-primary">{h.keep.cta}</button></div>
+            <p class="status-line" aria-live="polite" data-brand-status data-tpl={t(h.keep.status)} data-unknown={t(h.keep.statusUnknown)}></p>
+            <div><button type="submit" class="btn btn-primary" data-brand-cta data-default={t(h.keep.cta)} data-tpl={t(h.keep.ctaBrand)}>{h.keep.cta}</button></div>
           </form>
           <ul class="chapter-body prose" style="padding-left: 1.1em">
             {h.keep.points.map((p) => <li set:html={r(p)} />)}
@@ -98,6 +105,25 @@ const stageData = JSON.stringify({
         <section data-chapter="5" class="chapter" id="cameras" aria-labelledby="h-cam">
           <h2 id="h-cam" class="t-h2" set:html={r(h.cameras.h2)} />
           <p class="t-lead soft" set:html={r(h.cameras.lead)} />
+          <div class="chapter-body stack-lg control needs-js">
+            <div class="field">
+              <label for="lens" set:html={r(h.cameras.lensLabel)} />
+              <input id="lens" class="range" type="range" min="0" max="2" step="1" value="1" list="lens-stops"
+                aria-valuetext={t(h.cameras.lensStops[1]!.valuetext)} aria-describedby="lens-text" data-lens
+                data-stops={JSON.stringify(h.cameras.lensStops.map((x) => ({ deg: x.deg, text: t(x.text), valuetext: t(x.valuetext) })))} />
+              <datalist id="lens-stops">{h.cameras.lensStops.map((x, i) => <option value={i} label={`${x.deg}°`} />)}</datalist>
+              <div class="range-ticks" aria-hidden="true">{h.cameras.lensStops.map((x) => <span>{x.deg}°</span>)}</div>
+              <p id="lens-text" class="status-line" aria-live="polite" set:html={r(h.cameras.lensStops[1]!.text)} />
+            </div>
+            <fieldset class="field">
+              <legend set:html={r(h.cameras.nightLegend)} />
+              <div class="choices">
+                <label class="choice"><input type="radio" name="night" value="bw" data-night />{h.cameras.nightBW}</label>
+                <label class="choice"><input type="radio" name="night" value="colour" checked data-night />{h.cameras.nightColour}</label>
+              </div>
+              <p class="status-line" aria-live="polite" data-night-status data-bw={t(h.cameras.nightText.bw)} data-colour={t(h.cameras.nightText.colour)} set:html={r(h.cameras.nightText.colour)} />
+            </fieldset>
+          </div>
           <dl class="facts chapter-body">
             {h.cameras.dl.map(([k, v]) => <><dt set:html={r(k)} /><dd set:html={r(v)} /></>)}
           </dl>
@@ -199,5 +225,6 @@ const stageData = JSON.stringify({
   <script type="application/json" id="stage-data" set:html={stageData} />
 </Base>
 <script>
+  import '../scripts/homeControls.ts';
   import '../three/loader.ts';
 </script>
